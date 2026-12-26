@@ -2,12 +2,13 @@ import { backupFormat, backupSizeLimit, backupVersion, portableSettings } from '
 
 export const defaultThemeBackground = "#0f0f0f";
 const CONFIG_KEY = 'ytaf-configuration';
+const familyProfile = '__WETUBE_PROFILE__' === 'family';
 const defaultConfig = {
   enableAdBlock: true,
   blockedChannels: [],
   disableAutomaticDubbing: false,
   disableAutomaticTitleTranslations: false,
-  enableSponsorBlock: true,
+  enableSponsorBlock: !familyProfile,
   enableSponsorBlockToasts: true,
   sponsorBlockManualSkips: [],
   enableSponsorBlockSponsor: true,
@@ -43,7 +44,7 @@ const defaultConfig = {
   disableAutomaticCaptions: false,
   captionStyleSettings: null,
   captionRawKeyBackups: {},
-  showWelcomeToast: true,
+  showWelcomeToast: !familyProfile,
   enablePreviousNextButtons: true,
   enableSuperThanksButton: false,
   enableAIAskButton: false,
@@ -69,7 +70,7 @@ const defaultConfig = {
   sidebarContentsOrder: [],
   showWatchLaterShortcut: false,
   disableChannelsOnSidebar: false,
-  enableUpdater: true,
+  enableUpdater: !familyProfile,
   autoFrameRate: false,
   autoFrameRatePauseVideoFor: 0,
   enableSigninReminder: false,

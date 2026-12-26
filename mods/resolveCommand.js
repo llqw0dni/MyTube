@@ -9,6 +9,7 @@ import checkForUpdates from './features/updater.js';
 import { t } from 'i18next';
 import { isChannelId, rememberOwner } from './features/channelBlocking.js';
 import { getVideoOwner, requestNextAndNavigateChannel, findFeedbackToken, getFeedbackPanelAction, sendFeedbackToken } from './utils/innerTubeCalls.js';
+import { dismissalReasons, readText } from './utils/feedbackPanel.js';
 import qrcode from 'qrcode-npm';
 import showGuideSettings from './ui/sidebarModification.js';
 
@@ -256,7 +257,7 @@ function customAction(action, parameters) {
                     });
                     showToast('WeTube', t('toasts.feedbackSent'));
                 })
-                .catch(err => console.error('WeTube: failed to send feedback:', err));
+                .catch(() => showToast('WeTube', t('toasts.feedbackUnavailable')));
             break;
         case 'SHARE':
             const videoPlayer = document.querySelector('.html5-video-player');
@@ -339,12 +340,20 @@ async function markFeedback(parameters, label, showReasons) {
         }
         const response = await sendFeedbackToken(token);
 
-        const dismissal = response?.feedbackResponses?.[0]?.followUpDialog?.dismissalFollowUpRenderer;
-        const reasons = dismissal?.reasons;
-        if (!Array.isArray(reasons) || !reasons.length) return;
+        const result = response?.feedbackResponses?.[0];
+        if (!result || result.isProcessed === false) {
+            showToast('WeTube', t('toasts.feedbackUnavailable'));
+            return;
+        }
+        const dismissal = result.followUpDialog?.dismissalFollowUpRenderer;
+        const reasons = dismissalReasons(dismissal);
+        if (!reasons.length) {
+            showToast('WeTube', t('toasts.feedbackSent'));
+            return;
+        }
 
         const buttons = reasons.map((reason) => buttonItem(
-            { title: extractText(reason.title) },
+            { title: reason.title },
             null,
             [
                 {
@@ -360,17 +369,9 @@ async function markFeedback(parameters, label, showReasons) {
                 }
             ]
         ));
-        showModal(extractText(dismissal.dismissalReasonsPrompt), overlayPanelItemListRenderer(buttons), 'tt-feedback-reasons');
+        showModal(readText(dismissal.dismissalReasonsPrompt) || t(label), overlayPanelItemListRenderer(buttons), 'tt-feedback-reasons');
     } catch (err) {
         console.error('WeTube: failed to mark feedback:', err);
         showToast('WeTube', t('toasts.feedbackUnavailable'));
     }
-}
-
-function extractText(text) {
-    if (!text) return '';
-    if (text.simpleText) return text.simpleText;
-    if (text.content) return text.content;
-    if (Array.isArray(text.runs)) return text.runs.map((run) => run?.text ?? '').join('');
-    return String(text);
 }

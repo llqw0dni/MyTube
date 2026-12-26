@@ -11,6 +11,10 @@ export default {
     input: "userScript.js",
     output: { file: "../dist/userScript.js", format: "iife" },
     plugins: [
+        replace({
+            preventAssignment: true,
+            __WETUBE_PROFILE__: process.env.WETUBE_PROFILE === 'family' ? 'family' : 'standard',
+        }),
         json(),
         string({
             include: ["**/*.css", "**/*.svg", fileURLToPath(new URL('../LICENSE', import.meta.url))],
@@ -36,6 +40,7 @@ export default {
             mangle: true,
         }),
         replace({
+            preventAssignment: true,
             '\uFFFF': '\u0000',
         })
     ]

@@ -96,3 +96,7 @@ byte-for-byte. The next verification step is to pin and record the clean
 build environment, compare two unsigned APKs, and check signature
 compatibility against the distributed artifact. See the [F-Droid
 reproducible-build guide](https://f-droid.org/en/docs/Reproducible_Builds/).
+
+### Family defaults
+
+Run `WETUBE_PROFILE=family npm run build` in `mods` before preparing Cobalt to produce a private family build. Omit the variable for the standard profile. Both use the same application ID, version and signing process. Family defaults enable DeArrow titles and thumbnails and disable SponsorBlock, startup update checks and the welcome toast. Saved preferences override defaults. Use manual update checks only when you intend to install a standard release. Keep private family packages separate from public release assets.
