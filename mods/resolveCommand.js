@@ -249,12 +249,12 @@ function customAction(action, parameters) {
             break;
         case 'FEEDBACK_REASON':
             sendFeedbackToken(parameters.token)
-                .then(() => {
-                    resolveCommand({
-                        signalAction: {
-                            signal: 'POPUP_BACK'
-                        }
-                    });
+                .then(response => {
+                    const result = response?.feedbackResponses?.[0];
+                    if (!result || result.isProcessed === false) {
+                        showToast('WeTube', t('toasts.feedbackUnavailable'));
+                        return;
+                    }
                     showToast('WeTube', t('toasts.feedbackSent'));
                 })
                 .catch(() => showToast('WeTube', t('toasts.feedbackUnavailable')));

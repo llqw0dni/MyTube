@@ -44,3 +44,14 @@ test('missing labels or tokens never produce blank or unbound buttons', () => {
     ] }), []);
     assert.deepEqual(dismissalReasons(undefined), []);
 });
+
+test('Shield TV dismissalReasonTextRenderer pairs each text run with its own feedback endpoint', () => {
+    const row = (text, feedbackToken) => ({ dismissalReasonTextRenderer: {
+        text: { runs: [{ text }] },
+        feedback: { feedbackEndpoint: { feedbackToken } },
+    } });
+    assert.deepEqual(dismissalReasons({ reasons: [row('First reason', 'a'), row('Second reason', 'b')] }), [
+        { title: 'First reason', token: 'a' },
+        { title: 'Second reason', token: 'b' },
+    ]);
+});

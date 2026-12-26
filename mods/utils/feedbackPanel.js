@@ -9,10 +9,12 @@ export function readText(value) {
 export function dismissalReasons(dismissal) {
     if (!Array.isArray(dismissal?.reasons)) return [];
     return dismissal.reasons.flatMap(row => {
-        const reason = row?.dismissalReasonRenderer ?? row?.feedbackReasonRenderer ?? row;
+        const reason = row?.dismissalReasonTextRenderer ?? row?.dismissalReasonRenderer ??
+            row?.feedbackReasonRenderer ?? row;
         const title = [reason?.title, reason?.reasonText, reason?.text, reason?.label, reason?.reason]
             .map(readText).find(Boolean);
-        const token = reason?.token ?? reason?.feedbackToken ?? reason?.feedbackEndpoint?.feedbackToken;
+        const token = reason?.feedback?.feedbackEndpoint?.feedbackToken ?? reason?.token ??
+            reason?.feedbackToken ?? reason?.feedbackEndpoint?.feedbackToken;
         return title && typeof token === 'string' && token.trim() ? [{ title, token }] : [];
     });
 }
