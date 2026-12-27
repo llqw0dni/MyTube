@@ -51,7 +51,7 @@
                     "longPress": "Uzun basma əməliyyatlarını aktivləşdir",
                     "shorts": "Qısa videoları aktivləşdir",
                     "videoPreviews": "Video önbaxışlarını aktivləşdir",
-                    "ttWelcomeMsg": "WeTube salamlama mesajını göstər",
+                    "ttWelcomeMsg": "MyTube salamlama mesajını göstər",
                     "guestSignInReminder": "Qonağa giriş xatırlatmasını göstər",
                     "reloadHomeOnStartup": "Başlanğıcda əsas səhifəni yenidən yüklə"
                 }
@@ -157,7 +157,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Başlanğıc səhifəsi",
-                        "subtitle": "WeTube başlayanda açılacaq standart səhifəni seç"
+                        "subtitle": "MyTube başlayanda açılacaq standart səhifəni seç"
                     },
                     "categories": {
                         "search": "Axtarış",
@@ -192,8 +192,8 @@
                 }
             },
             "updater": {
-                "title": "WeTube yeniləyicisi",
-                "menuSubtitle": "WeTube yeniləmələrini idarə et",
+                "title": "MyTube yeniləyicisi",
+                "menuSubtitle": "MyTube yeniləmələrini idarə et",
                 "versionSubtitle": "Cari versiya: {{version}}",
                 "options": {
                     "checkForUpdates": "Yeniləmələri yoxla",
@@ -201,7 +201,7 @@
                 },
                 "updateAvailable": {
                     "title": "Yeniləmə mövcuddur",
-                    "subtitle": "WeTube üçün yeni versiya: {{latestVersion}}, cari: {{currentVersion}}"
+                    "subtitle": "MyTube üçün yeni versiya: {{latestVersion}}, cari: {{currentVersion}}"
                 },
                 "releaseDate": "Buraxılış tarixi: {{date}}",
                 "updateNow": {
@@ -213,27 +213,27 @@
                     "subtitle": "Yeniləmələri sonra yoxla."
                 },
                 "upToDate": {
-                    "title": "WeTube aktualdır",
-                    "subtitle": "WeTube tətbiqinin son versiyasından ({{version}}) istifadə edirsən."
+                    "title": "MyTube aktualdır",
+                    "subtitle": "MyTube tətbiqinin son versiyasından ({{version}}) istifadə edirsən."
                 },
                 "checkFailed": {
-                    "title": "WeTube yeniləmələri yoxlanılmadı",
+                    "title": "MyTube yeniləmələri yoxlanılmadı",
                     "subtitle": "Yeniləmələri yoxlamaq mümkün olmadı."
                 },
                 "downloading": {
-                    "title": "WeTube yeniləməsi",
+                    "title": "MyTube yeniləməsi",
                     "subtitle": "Yeniləmə yüklənir, gözlə..."
                 }
             }
         },
         "ttSettings": {
-            "title": "WeTube parametrləri",
-            "summary": "WeTube parametrlərini aç"
+            "title": "MyTube parametrləri",
+            "summary": "MyTube parametrlərini aç"
         }
     },
     "welcomeMsg": {
-        "title": "WeTube tətbiqinə xoş gəlmisən",
-        "subtitle": "Parametrlərə keç və “WeTube parametrləri” bölməsini seç."
+        "title": "MyTube tətbiqinə xoş gəlmisən",
+        "subtitle": "Parametrlərə keç və “MyTube parametrləri” bölməsini seç."
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Şəkil içində şəkil",
         "previous": "Əvvəlkinə keç",
         "next": "Növbətiyə keç",
-        "withWeTube": "WeTube ilə",
+        "withWeTube": "MyTube ilə",
         "share": {
             "title": "Paylaşma",
             "button": "Paylaş",

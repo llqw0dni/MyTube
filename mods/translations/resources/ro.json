@@ -53,7 +53,7 @@
                     "longPress": "Activează acțiunile la apăsare lungă",
                     "shorts": "Activează Shorts",
                     "videoPreviews": "Activează previzualizările video",
-                    "ttWelcomeMsg": "Afișează mesajul de bun venit WeTube",
+                    "ttWelcomeMsg": "Afișează mesajul de bun venit MyTube",
                     "guestSignInReminder": "Afișează reamintirea de conectare ca oaspete",
                     "reloadHomeOnStartup": "Reîncarcă pagina principală la pornire"
                 }
@@ -139,7 +139,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Deschidere la pornire",
-                        "subtitle": "Alege pagina implicită pe care WeTube o deschide la pornire"
+                        "subtitle": "Alege pagina implicită pe care MyTube o deschide la pornire"
                     },
                     "sortSubscriptionsByAlphabet": "Sortează abonamentele în ordine alfabetică",
                     "disableChannelsOnSidebar": "Dezactivează canalele din bara laterală",
@@ -188,8 +188,8 @@
                 }
             },
             "updater": {
-                "title": "Actualizator WeTube",
-                "menuSubtitle": "Gestionează actualizările WeTube",
+                "title": "Actualizator MyTube",
+                "menuSubtitle": "Gestionează actualizările MyTube",
                 "versionSubtitle": "Versiunea actuală: {{version}}",
                 "options": {
                     "checkForUpdates": "Verifică dacă există actualizări noi",
@@ -197,7 +197,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -209,15 +209,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -229,13 +229,13 @@
             }
         },
         "ttSettings": {
-            "title": "Setări WeTube",
-            "summary": "Deschide setările WeTube"
+            "title": "Setări MyTube",
+            "summary": "Deschide setările MyTube"
         }
     },
     "welcomeMsg": {
-        "title": "Bine ai venit la WeTube",
-        "subtitle": "Mergi la setări și dă click pe Setările WeTube pentru opțiuni."
+        "title": "Bine ai venit la MyTube",
+        "subtitle": "Mergi la setări și dă click pe Setările MyTube pentru opțiuni."
     },
     "sponsorblock": {
         "segments": {
@@ -266,7 +266,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",

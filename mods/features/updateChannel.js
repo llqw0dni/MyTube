@@ -29,7 +29,7 @@ export function selectUpdate(releases, abi, installed) {
         const beta = Number(match[2] || 0);
         // APK versionCode only changes with the base version.
         if (compare(version, current) <= 0) continue;
-        const expected = 'https://github.com/llqw0dni/WeTube/releases/download/' + release.tag_name + '/' + assetName;
+        const expected = 'https://github.com/llqw0dni/MyTube/releases/download/' + release.tag_name + '/' + assetName;
         if (!Array.isArray(release.assets) || !release.assets.some(asset =>
             asset?.name === assetName && asset.browser_download_url === expected)) continue;
         const rank = [...version, beta];

@@ -51,7 +51,7 @@
                     "longPress": "Povolit Akce Dlouhého Stisknutí",
                     "shorts": "Povolit Shorts",
                     "videoPreviews": "Povolit Náhledy Videí",
-                    "ttWelcomeMsg": "Zobrazovat Uvítací Zprávu WeTube",
+                    "ttWelcomeMsg": "Zobrazovat Uvítací Zprávu MyTube",
                     "guestSignInReminder": "Zobrazovat Připomenutí Přihlášení Hosta",
                     "reloadHomeOnStartup": "Znovu Načíst Domovskou Stránku při Spuštění"
                 }
@@ -137,7 +137,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Spustit Na při Startu",
-                        "subtitle": "Zvolte výchozí stránku, na kterou WeTube přejde při spuštění"
+                        "subtitle": "Zvolte výchozí stránku, na kterou MyTube přejde při spuštění"
                     },
                     "sortSubscriptionsByAlphabet": "Seřadit Odběry Abecedně",
                     "disableChannelsOnSidebar": "Zakázat Kanály v Postranním Panelu",
@@ -186,8 +186,8 @@
                 }
             },
             "updater": {
-                "title": "Aktualizátor WeTube",
-                "menuSubtitle": "Správa aktualizací WeTube",
+                "title": "Aktualizátor MyTube",
+                "menuSubtitle": "Správa aktualizací MyTube",
                 "versionSubtitle": "Aktuální verze: {{version}}",
                 "options": {
                     "checkForUpdates": "Zkontrolovat aktualizace",
@@ -195,7 +195,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -207,15 +207,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -227,13 +227,13 @@
             }
         },
         "ttSettings": {
-            "title": "Nastavení WeTube",
-            "summary": "Otevřít WeTube Nastavení"
+            "title": "Nastavení MyTube",
+            "summary": "Otevřít MyTube Nastavení"
         }
     },
     "welcomeMsg": {
-        "title": "Vítejte v WeTube",
-        "subtitle": "Pro nastavení přejděte na sekci nastavení a klikněte na Nastavení WeTube."
+        "title": "Vítejte v MyTube",
+        "subtitle": "Pro nastavení přejděte na sekci nastavení a klikněte na Nastavení MyTube."
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",

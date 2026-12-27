@@ -51,7 +51,7 @@
                     "longPress": "啟用長按操作",
                     "shorts": "啟用 Shorts(短影音)",
                     "videoPreviews": "啟用影片預覽",
-                    "ttWelcomeMsg": "顯示 WeTube歡迎訊息",
+                    "ttWelcomeMsg": "顯示 MyTube歡迎訊息",
                     "guestSignInReminder": "顯示訪客登入提醒",
                     "reloadHomeOnStartup": "啟動時重新載入首頁"
                 }
@@ -137,7 +137,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "啟動時預設頁面",
-                        "subtitle": "選擇 WeTube 啟動時預設開啟的頁面"
+                        "subtitle": "選擇 MyTube 啟動時預設開啟的頁面"
                     },
                     "sortSubscriptionsByAlphabet": "訂閱依字母排序",
                     "categories": {
@@ -186,8 +186,8 @@
                 }
             },
             "updater": {
-                "title": "WeTube 更新工具",
-                "menuSubtitle": "管理 WeTube 更新",
+                "title": "MyTube 更新工具",
+                "menuSubtitle": "管理 MyTube 更新",
                 "versionSubtitle": "目前版本:{{version}}",
                 "options": {
                     "checkForUpdates": "檢查更新",
@@ -195,7 +195,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -207,15 +207,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -227,13 +227,13 @@
             }
         },
         "ttSettings": {
-            "title": "WeTube 設定",
-            "summary": "開啟 WeTube 設定"
+            "title": "MyTube 設定",
+            "summary": "開啟 MyTube 設定"
         }
     },
     "welcomeMsg": {
-        "title": "歡迎使用 WeTube",
-        "subtitle": "請前往設定，點選 WeTube 設定以進行相關設定"
+        "title": "歡迎使用 MyTube",
+        "subtitle": "請前往設定，點選 MyTube 設定以進行相關設定"
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",

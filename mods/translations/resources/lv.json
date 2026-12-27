@@ -51,7 +51,7 @@
                     "longPress": "Iespējot garā nospiediena darbības",
                     "shorts": "Iespējot Shorts",
                     "videoPreviews": "Iespējot video priekšskatījumus",
-                    "ttWelcomeMsg": "Rādīt WeTube sveiciena ziņojumu",
+                    "ttWelcomeMsg": "Rādīt MyTube sveiciena ziņojumu",
                     "guestSignInReminder": "Rādīt viesa pieteikšanās atgādinājumu",
                     "reloadHomeOnStartup": "Pārlādēt sākumlapu palaišanas brīdī"
                 }
@@ -137,7 +137,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Sākumlapa palaišanas brīdī",
-                        "subtitle": "Izvēlieties noklusējuma lapu, kuru WeTube atvērs palaišanas brīdī"
+                        "subtitle": "Izvēlieties noklusējuma lapu, kuru MyTube atvērs palaišanas brīdī"
                     },
                     "sortSubscriptionsByAlphabet": "Sort Subscriptions Alphabetically",
                     "categories": {
@@ -186,8 +186,8 @@
                 }
             },
             "updater": {
-                "title": "WeTube atjauninātājs",
-                "menuSubtitle": "Pārvaldīt WeTube atjauninājumus",
+                "title": "MyTube atjauninātājs",
+                "menuSubtitle": "Pārvaldīt MyTube atjauninājumus",
                 "versionSubtitle": "Pašreizējā versija: {{version}}",
                 "options": {
                     "checkForUpdates": "Pārbaudīt atjauninājumus",
@@ -195,7 +195,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -207,15 +207,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -227,13 +227,13 @@
             }
         },
         "ttSettings": {
-            "title": "WeTube iestatījumi",
-            "summary": "Atvērt WeTube iestatījumus"
+            "title": "MyTube iestatījumi",
+            "summary": "Atvērt MyTube iestatījumus"
         }
     },
     "welcomeMsg": {
-        "title": "Laipni lūdzam WeTube",
-        "subtitle": "Dodieties uz iestatījumiem un noklikšķiniet uz 'WeTube iestatījumi', lai veiktu izmaiņas."
+        "title": "Laipni lūdzam MyTube",
+        "subtitle": "Dodieties uz iestatījumiem un noklikšķiniet uz 'MyTube iestatījumi', lai veiktu izmaiņas."
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",

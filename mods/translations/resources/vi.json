@@ -52,7 +52,7 @@
                     "longPress": "Bật thao tác nhấn giữ",
                     "shorts": "Bật Shorts",
                     "videoPreviews": "Bật tính năng xem trước video",
-                    "ttWelcomeMsg": "Hiển thị thông báo chào mừng WeTube",
+                    "ttWelcomeMsg": "Hiển thị thông báo chào mừng MyTube",
                     "guestSignInReminder": "Hiển thị nhắc nhở đăng nhập cho chế độ khách",
                     "reloadHomeOnStartup": "Tải lại trang chủ khi khởi động"
                 }
@@ -138,7 +138,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Trang khởi động",
-                        "subtitle": "Chọn trang mặc định mà WeTube sẽ mở khi khởi động"
+                        "subtitle": "Chọn trang mặc định mà MyTube sẽ mở khi khởi động"
                     },
                     "sortSubscriptionsByAlphabet": "Sắp xếp các kênh đăng ký theo bảng chữ cái",
                     "disableChannelsOnSidebar": "Ẩn kênh khỏi thanh điều hướng",
@@ -187,8 +187,8 @@
                 }
             },
             "updater": {
-                "title": "Trình cập nhật WeTube",
-                "menuSubtitle": "Quản lý các bản cập nhật WeTube",
+                "title": "Trình cập nhật MyTube",
+                "menuSubtitle": "Quản lý các bản cập nhật MyTube",
                 "versionSubtitle": "Phiên bản hiện tại: {{version}}",
                 "options": {
                     "checkForUpdates": "Kiểm tra cập nhật",
@@ -196,7 +196,7 @@
                 },
                 "updateAvailable": {
                     "title": "Có bản cập nhất mới",
-                    "subtitle": "Có một phiên bản mới của WeTube là: {{latestVersion}}, hiện tại đang là: {{currentVersion}}"
+                    "subtitle": "Có một phiên bản mới của MyTube là: {{latestVersion}}, hiện tại đang là: {{currentVersion}}"
                 },
                 "releaseDate": "Ra mắt vào ngày: {{date}}",
                 "updateNow": {
@@ -208,15 +208,15 @@
                     "subtitle": "Tôi biết rồi, tôi sẽ quay lại cập nhật sau."
                 },
                 "upToDate": {
-                    "title": "WeTube đang ở phiên bản mới nhất",
-                    "subtitle": "Bạn đang sử dụng phiên bản ({{version}}) của WeTube."
+                    "title": "MyTube đang ở phiên bản mới nhất",
+                    "subtitle": "Bạn đang sử dụng phiên bản ({{version}}) của MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube không thể cập nhật được",
+                    "title": "MyTube không thể cập nhật được",
                     "subtitle": "Không thể kiểm tra phiên bản mới nhất."
                 },
                 "downloading": {
-                    "title": "WeTube đang cập nhật",
+                    "title": "MyTube đang cập nhật",
                     "subtitle": "Đang tải phiên bản mới về, chờ tí xíu nhé..."
                 }
             },
@@ -228,13 +228,13 @@
             }
         },
         "ttSettings": {
-            "title": "Cài đặt WeTube",
-            "summary": "Mở Cài đặt WeTube"
+            "title": "Cài đặt MyTube",
+            "summary": "Mở Cài đặt MyTube"
         }
     },
     "welcomeMsg": {
-        "title": "Chào mừng đến với WeTube",
-        "subtitle": "Vào mục Cài đặt và nhấp vào Cài đặt WeTube để tùy chỉnh."
+        "title": "Chào mừng đến với MyTube",
+        "subtitle": "Vào mục Cài đặt và nhấp vào Cài đặt MyTube để tùy chỉnh."
     },
     "sponsorblock": {
         "segments": {
@@ -265,7 +265,7 @@
         "pictureInPicture": "Picture-in-Picture",
         "previous": "Trước",
         "next": "Tiếp",
-        "withWeTube": "với WeTube",
+        "withWeTube": "với MyTube",
         "share": {
             "title": "Chia sẻ",
             "button": "Chia sẻ",

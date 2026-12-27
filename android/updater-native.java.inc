@@ -11,7 +11,7 @@
     String channel = android.os.Process.is64Bit()
         ? "v[0-9]+\\.[0-9]+\\.[0-9]+/WeTube-arm64\\.apk"
         : "v[0-9]+\\.[0-9]+\\.[0-9]+-armv7-beta\\.[0-9]+/WeTube-armv7\\.apk";
-    return uri.getRawPath().matches("/llqw0dni/WeTube/releases/download/" + channel);
+    return uri.getRawPath().matches("/llqw0dni/MyTube/releases/download/" + channel);
   }
 
   private static boolean isUpdateAssetRedirect(java.net.URI uri) {
@@ -132,7 +132,7 @@
             mAppContext.startActivity(intent);
           } catch (RuntimeException error) {
             verified.delete();
-            android.widget.Toast.makeText(mAppContext, "Could not open the WeTube update installer.",
+            android.widget.Toast.makeText(mAppContext, "Could not open the MyTube update installer.",
                 android.widget.Toast.LENGTH_LONG).show();
           } finally {
             updateDownloading.set(false);
@@ -140,7 +140,7 @@
         });
       } catch (Exception error) {
         mainHandler.post(() -> android.widget.Toast.makeText(mAppContext,
-            "Could not download or verify the WeTube update.", android.widget.Toast.LENGTH_LONG).show());
+            "Could not download or verify the MyTube update.", android.widget.Toast.LENGTH_LONG).show());
       } finally {
         if (!handedOff) {
           if (apk != null) apk.delete();

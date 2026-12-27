@@ -1,4 +1,4 @@
-name: Refresh WeTube website after release
+name: Refresh MyTube website after release
 on:
   release:
     types: [published, edited]

@@ -5,7 +5,7 @@ import { selectUpdate, updateEndpoint } from './updateChannel.js';
 const makeRelease = (tag_name, abi, prerelease) => {
     const name = `WeTube-${abi}.apk`;
     return { tag_name, prerelease, assets: [{ name,
-        browser_download_url: `https://github.com/llqw0dni/WeTube/releases/download/${tag_name}/${name}` }] };
+        browser_download_url: `https://github.com/llqw0dni/MyTube/releases/download/${tag_name}/${name}` }] };
 };
 
 test('stable and beta never resolve the other ABI or channel', () => {

@@ -51,7 +51,7 @@
                     "longPress": "Aktionen bei langem Drücken aktivieren",
                     "shorts": "Shorts aktivieren",
                     "videoPreviews": "Videovorschauen aktivieren",
-                    "ttWelcomeMsg": "WeTube-Begrüßungsnachricht anzeigen",
+                    "ttWelcomeMsg": "MyTube-Begrüßungsnachricht anzeigen",
                     "guestSignInReminder": "Gast-Anmeldeerinnerung anzeigen",
                     "reloadHomeOnStartup": "Startseite beim Start neu laden"
                 }
@@ -143,7 +143,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Startseite beim Start",
-                        "subtitle": "Wähle die Standardseite, die WeTube beim Start öffnet"
+                        "subtitle": "Wähle die Standardseite, die MyTube beim Start öffnet"
                     },
                     "categories": {
                         "search": "Suchen",
@@ -192,8 +192,8 @@
                 }
             },
             "updater": {
-                "title": "WeTube Updater",
-                "menuSubtitle": "WeTube Updates verwalten",
+                "title": "MyTube Updater",
+                "menuSubtitle": "MyTube Updates verwalten",
                 "versionSubtitle": "Aktuelle Version: {{version}}",
                 "options": {
                     "checkForUpdates": "Nach Updates suchen",
@@ -201,7 +201,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update verfügbar",
-                    "subtitle": "Eine neue Version von WeTube ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}"
+                    "subtitle": "Eine neue Version von MyTube ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}"
                 },
                 "releaseDate": "Veröffentlichungsdatum: {{date}}",
                 "updateNow": {
@@ -213,27 +213,27 @@
                     "subtitle": "Später nach Updates suchen."
                 },
                 "upToDate": {
-                    "title": "WeTube ist auf dem neuesten Stand",
-                    "subtitle": "Sie verwenden die neueste Version ({{version}}) von WeTube."
+                    "title": "MyTube ist auf dem neuesten Stand",
+                    "subtitle": "Sie verwenden die neueste Version ({{version}}) von MyTube."
                 },
                 "checkFailed": {
-                    "title": "Überprüfung auf WeTube-Updates fehlgeschlagen",
+                    "title": "Überprüfung auf MyTube-Updates fehlgeschlagen",
                     "subtitle": "Es konnten keine Updates gefunden werden."
                 },
                 "downloading": {
-                    "title": "WeTube-Update",
+                    "title": "MyTube-Update",
                     "subtitle": "Update wird heruntergeladen, bitte warten..."
                 }
             }
         },
         "ttSettings": {
-            "title": "WeTube-Einstellungen",
-            "summary": "WeTube-Einstellungen öffnen"
+            "title": "MyTube-Einstellungen",
+            "summary": "MyTube-Einstellungen öffnen"
         }
     },
     "welcomeMsg": {
-        "title": "Willkommen bei WeTube",
-        "subtitle": "Gehe zu den Einstellungen und klicke auf WeTube-Einstellungen."
+        "title": "Willkommen bei MyTube",
+        "subtitle": "Gehe zu den Einstellungen und klicke auf MyTube-Einstellungen."
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Bild-in-Bild",
         "previous": "Zurück",
         "next": "Weiter",
-        "withWeTube": "mit WeTube",
+        "withWeTube": "mit MyTube",
         "share": {
             "title": "Share",
             "button": "Share",

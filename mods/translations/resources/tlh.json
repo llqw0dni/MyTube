@@ -51,7 +51,7 @@
                     "longPress": "nI' meryaq yIchu'",
                     "shorts": "Shorts video yIchu'",
                     "videoPreviews": "Video Previews yIchu'",
-                    "ttWelcomeMsg": "WeTube yI'el De' yIcha'",
+                    "ttWelcomeMsg": "MyTube yI'el De' yIcha'",
                     "guestSignInReminder": "guest Sign In yImej",
                     "reloadHomeOnStartup": "Home yIchoH"
                 }
@@ -186,7 +186,7 @@
                 }
             },
             "updater": {
-                "title": "WeTube chu'ghach",
+                "title": "MyTube chu'ghach",
                 "menuSubtitle": "chu'ghach yInuqlI'",
                 "versionSubtitle": "Version: {{version}}",
                 "options": {
@@ -195,7 +195,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -207,15 +207,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -227,12 +227,12 @@
             }
         },
         "ttSettings": {
-            "title": "WeTube choHtaHghach",
-            "summary": "WeTube choHtaHghach yIpoS"
+            "title": "MyTube choHtaHghach",
+            "summary": "MyTube choHtaHghach yIpoS"
         }
     },
     "welcomeMsg": {
-        "title": "WeTube-Daq yI'el!",
+        "title": "MyTube-Daq yI'el!",
         "subtitle": "choHtaHghach yInuqlI'!"
     },
     "sponsorblock": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",

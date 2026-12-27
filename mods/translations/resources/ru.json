@@ -137,7 +137,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Открыть при запуске",
-                        "subtitle": "Выберите страницу, которая будет открываться при запуске WeTube"
+                        "subtitle": "Выберите страницу, которая будет открываться при запуске MyTube"
                     },
                     "sortSubscriptionsByAlphabet": "Сортировать подписки по алфавиту",
                     "disableChannelsOnSidebar": "Отключить каналы в боковой панели",
@@ -186,8 +186,8 @@
                 }
             },
             "updater": {
-                "title": "Обновление WeTube",
-                "menuSubtitle": "Управление обновлениями WeTube",
+                "title": "Обновление MyTube",
+                "menuSubtitle": "Управление обновлениями MyTube",
                 "versionSubtitle": "Текущая версия: {{version}}",
                 "options": {
                     "checkForUpdates": "Проверить обновления",
@@ -195,7 +195,7 @@
                 },
                 "updateAvailable": {
                     "title": "Доступно обновление",
-                    "subtitle": "Доступна новая версия WeTube: {{latestVersion}}, текущая: {{currentVersion}}"
+                    "subtitle": "Доступна новая версия MyTube: {{latestVersion}}, текущая: {{currentVersion}}"
                 },
                 "releaseDate": "Дата выпуска: {{date}}",
                 "updateNow": {
@@ -207,15 +207,15 @@
                     "subtitle": "Проверить обновления позже."
                 },
                 "upToDate": {
-                    "title": "WeTube обновлён до последней версии",
-                    "subtitle": "Вы используете последнюю версию WeTube. ({{version}})"
+                    "title": "MyTube обновлён до последней версии",
+                    "subtitle": "Вы используете последнюю версию MyTube. ({{version}})"
                 },
                 "checkFailed": {
-                    "title": "Не удалось проверить обновления WeTube",
+                    "title": "Не удалось проверить обновления MyTube",
                     "subtitle": "Не удалось проверить наличие обновлений."
                 },
                 "downloading": {
-                    "title": "Обновление WeTube",
+                    "title": "Обновление MyTube",
                     "subtitle": "Загрузка обновления, пожалуйста, подождите..."
                 }
             },
@@ -227,13 +227,13 @@
             }
         },
         "ttSettings": {
-            "title": "Настройки WeTube",
-            "summary": "Открыть настройки WeTube"
+            "title": "Настройки MyTube",
+            "summary": "Открыть настройки MyTube"
         }
     },
     "welcomeMsg": {
-        "title": "Добро пожаловать в WeTube",
-        "subtitle": "Перейдите в настройки и нажмите «Настройки WeTube»."
+        "title": "Добро пожаловать в MyTube",
+        "subtitle": "Перейдите в настройки и нажмите «Настройки MyTube»."
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Картинка в картинке",
         "previous": "Предыдущее",
         "next": "Следующее",
-        "withWeTube": "с WeTube",
+        "withWeTube": "с MyTube",
         "share": {
             "title": "Поделиться",
             "button": "Поделиться",

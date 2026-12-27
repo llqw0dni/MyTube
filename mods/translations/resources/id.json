@@ -51,7 +51,7 @@
                     "longPress": "Aktifkan Aksi Tekan Lama",
                     "shorts": "Aktifkan Shorts",
                     "videoPreviews": "Aktifkan Pratinjau Video",
-                    "ttWelcomeMsg": "Tampilkan Pesan Selamat Datang WeTube",
+                    "ttWelcomeMsg": "Tampilkan Pesan Selamat Datang MyTube",
                     "guestSignInReminder": "Tampilkan Pengingat Masuk Tamu",
                     "reloadHomeOnStartup": "Muat Ulang Beranda saat Startup"
                 }
@@ -137,7 +137,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Halaman yang Dibuka saat Startup",
-                        "subtitle": "Pilih halaman default yang dibuka WeTube saat startup"
+                        "subtitle": "Pilih halaman default yang dibuka MyTube saat startup"
                     },
                     "sortSubscriptionsByAlphabet": "Sort Subscriptions Alphabetically",
                     "categories": {
@@ -186,8 +186,8 @@
                 }
             },
             "updater": {
-                "title": "Pembaruan WeTube",
-                "menuSubtitle": "Kelola pembaruan WeTube",
+                "title": "Pembaruan MyTube",
+                "menuSubtitle": "Kelola pembaruan MyTube",
                 "versionSubtitle": "Versi saat ini: {{version}}",
                 "options": {
                     "checkForUpdates": "Periksa pembaruan",
@@ -195,7 +195,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -207,15 +207,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -227,13 +227,13 @@
             }
         },
         "ttSettings": {
-            "title": "Pengaturan WeTube",
-            "summary": "Buka Pengaturan WeTube"
+            "title": "Pengaturan MyTube",
+            "summary": "Buka Pengaturan MyTube"
         }
     },
     "welcomeMsg": {
-        "title": "Selamat Datang di WeTube",
-        "subtitle": "Buka pengaturan lalu klik Pengaturan WeTube untuk mengatur fitur."
+        "title": "Selamat Datang di MyTube",
+        "subtitle": "Buka pengaturan lalu klik Pengaturan MyTube untuk mengatur fitur."
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",

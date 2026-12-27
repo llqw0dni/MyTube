@@ -51,7 +51,7 @@
                     "longPress": "Ota pitkän painalluksen toiminnot käyttöön",
                     "shorts": "Ota Shorts käyttöön",
                     "videoPreviews": "Ota videon esikatselut käyttöön",
-                    "ttWelcomeMsg": "Näytä WeTube-tervetuloviesti",
+                    "ttWelcomeMsg": "Näytä MyTube-tervetuloviesti",
                     "guestSignInReminder": "Näytä vieraskirjautumisen muistutus",
                     "reloadHomeOnStartup": "Lataa etusivu uudelleen käynnistyksessä"
                 }
@@ -137,7 +137,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Aloitussivu käynnistyksessä",
-                        "subtitle": "Valitse oletussivu, johon WeTube avautuu käynnistyksessä"
+                        "subtitle": "Valitse oletussivu, johon MyTube avautuu käynnistyksessä"
                     },
                     "categories": {
                         "search": "Search",
@@ -192,8 +192,8 @@
                 "minutes": "{{count}} minutes"
             },
             "updater": {
-                "title": "WeTube Updater",
-                "menuSubtitle": "Manage WeTube updates",
+                "title": "MyTube Updater",
+                "menuSubtitle": "Manage MyTube updates",
                 "versionSubtitle": "Current version: {{version}}",
                 "options": {
                     "checkForUpdates": "Check for updates",
@@ -201,7 +201,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -213,27 +213,27 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             }
         },
         "ttSettings": {
-            "title": "WeTube-asetukset",
-            "summary": "Avaa WeTube-asetukset"
+            "title": "MyTube-asetukset",
+            "summary": "Avaa MyTube-asetukset"
         }
     },
     "welcomeMsg": {
-        "title": "Tervetuloa WeTubeen",
-        "subtitle": "Siirry asetuksiin ja avaa WeTube-asetukset."
+        "title": "Tervetuloa MyTubeen",
+        "subtitle": "Siirry asetuksiin ja avaa MyTube-asetukset."
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",

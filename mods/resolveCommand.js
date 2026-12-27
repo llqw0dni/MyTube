@@ -178,15 +178,15 @@ function customAction(action, parameters) {
             window.h5vcc.tizentube.EnterPIP();
             break;
         case 'SHOW_TOAST':
-            showToast('WeTube', parameters);
+            showToast('MyTube', parameters);
             break;
         case 'ADD_TO_QUEUE':
             window.queuedVideos.videos.push(parameters);
-            showToast('WeTube', t('toasts.videoAddedToQueue'));
+            showToast('MyTube', t('toasts.videoAddedToQueue'));
             break;
         case 'CLEAR_QUEUE':
             window.queuedVideos.videos = [];
-            showToast('WeTube', t('toasts.videoQueueCleared'));
+            showToast('MyTube', t('toasts.videoQueueCleared'));
             break;
         case 'CHECK_FOR_UPDATES':
             checkForUpdates(true);
@@ -202,9 +202,9 @@ function customAction(action, parameters) {
                     }
                     resolveCommand({ signalAction: { signal: 'POPUP_BACK' } });
                     resolveCommand({ signalAction: { signal: 'SOFT_RELOAD_PAGE' } });
-                    showToast('WeTube', t('toasts.channelBlocked', { channel: owner.name || owner.id }));
+                    showToast('MyTube', t('toasts.channelBlocked', { channel: owner.name || owner.id }));
                 })
-                .catch(() => showToast('WeTube', t('toasts.channelBlockFailed')));
+                .catch(() => showToast('MyTube', t('toasts.channelBlockFailed')));
             break;
         case 'SHOW_WETUBE_BACKUP':
             showBackupSettings();
@@ -252,12 +252,12 @@ function customAction(action, parameters) {
                 .then(response => {
                     const result = response?.feedbackResponses?.[0];
                     if (!result || result.isProcessed === false) {
-                        showToast('WeTube', t('toasts.feedbackUnavailable'));
+                        showToast('MyTube', t('toasts.feedbackUnavailable'));
                         return;
                     }
-                    showToast('WeTube', t('toasts.feedbackSent'));
+                    showToast('MyTube', t('toasts.feedbackSent'));
                 })
-                .catch(() => showToast('WeTube', t('toasts.feedbackUnavailable')));
+                .catch(() => showToast('MyTube', t('toasts.feedbackUnavailable')));
             break;
         case 'SHARE':
             const videoPlayer = document.querySelector('.html5-video-player');
@@ -322,7 +322,7 @@ async function markFeedback(parameters, label, showReasons) {
         const command = await getFeedbackPanelAction(parameters.panelId, parameters.params,
             [t(label), t(label, { lng: 'en' })]);
         if (!command) {
-            showToast('WeTube', t('toasts.feedbackUnavailable'));
+            showToast('MyTube', t('toasts.feedbackUnavailable'));
             return;
         }
         // The channel action can be a native confirmation popup with no token
@@ -342,13 +342,13 @@ async function markFeedback(parameters, label, showReasons) {
 
         const result = response?.feedbackResponses?.[0];
         if (!result || result.isProcessed === false) {
-            showToast('WeTube', t('toasts.feedbackUnavailable'));
+            showToast('MyTube', t('toasts.feedbackUnavailable'));
             return;
         }
         const dismissal = result.followUpDialog?.dismissalFollowUpRenderer;
         const reasons = dismissalReasons(dismissal);
         if (!reasons.length) {
-            showToast('WeTube', t('toasts.feedbackSent'));
+            showToast('MyTube', t('toasts.feedbackSent'));
             return;
         }
 
@@ -372,6 +372,6 @@ async function markFeedback(parameters, label, showReasons) {
         showModal(readText(dismissal.dismissalReasonsPrompt) || t(label), overlayPanelItemListRenderer(buttons), 'tt-feedback-reasons');
     } catch (err) {
         console.error('WeTube: failed to mark feedback:', err);
-        showToast('WeTube', t('toasts.feedbackUnavailable'));
+        showToast('MyTube', t('toasts.feedbackUnavailable'));
     }
 }

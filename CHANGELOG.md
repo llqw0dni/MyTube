@@ -1,4 +1,11 @@
-# WeTube changelog
+# MyTube changelog
+
+## Unreleased
+
+### Changed
+
+- Rename the project to MyTube. The Android TV icon uses the YouTube play symbol with a subtle multicolour border. The existing package ID, backup format and signing identity remain in place.
+- Use the MyTube repository for future update checks. Older versions may require a manual in-place update after the rename.
 
 ## 2.0.17 · 2026-12-27
 

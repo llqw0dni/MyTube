@@ -134,7 +134,7 @@ function execute_once_dom_loaded() {
 
   try {
     const heading = document.createElement('h1');
-    heading.textContent = 'WeTube Theme Configuration';
+    heading.textContent = 'MyTube Theme Configuration';
     uiContainer.appendChild(heading);
     for (const [id, labelText, setting] of [
       ['__barColor', 'Navigation Bar Color: ', 'focusContainerColor'],

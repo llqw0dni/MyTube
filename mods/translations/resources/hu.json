@@ -51,7 +51,7 @@
                     "longPress": "Hosszan lenyomva tartott funkciók",
                     "shorts": "Short-ok bekapcsolása",
                     "videoPreviews": "Videó előnézet kapcsolása",
-                    "ttWelcomeMsg": "WeTube indítóüzenet megjelenítése",
+                    "ttWelcomeMsg": "MyTube indítóüzenet megjelenítése",
                     "guestSignInReminder": "Vendég fiók bejelentkezés emlékeztető megjelenítése",
                     "reloadHomeOnStartup": "Kezdőképernyő újratöltése indításkor"
                 }
@@ -137,7 +137,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Kiválasztott kezdőoldal indításkor",
-                        "subtitle": "Válaszd ki azt az oldalt, amit a WeTube nyit meg indításkor"
+                        "subtitle": "Válaszd ki azt az oldalt, amit a MyTube nyit meg indításkor"
                     },
                     "categories": {
                         "search": "Search",
@@ -192,8 +192,8 @@
                 "minutes": "{{count}} minutes"
             },
             "updater": {
-                "title": "WeTube Updater",
-                "menuSubtitle": "Manage WeTube updates",
+                "title": "MyTube Updater",
+                "menuSubtitle": "Manage MyTube updates",
                 "versionSubtitle": "Current version: {{version}}",
                 "options": {
                     "checkForUpdates": "Check for updates",
@@ -201,7 +201,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -213,27 +213,27 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             }
         },
         "ttSettings": {
-            "title": "WeTube beállítások",
-            "summary": "Nyisd meg a WeTube beállításokat"
+            "title": "MyTube beállítások",
+            "summary": "Nyisd meg a MyTube beállításokat"
         }
     },
     "welcomeMsg": {
-        "title": "Üdvözöl a WeTube!",
-        "subtitle": "A testreszabáshoz navigálj a WeTube beállításokra"
+        "title": "Üdvözöl a MyTube!",
+        "subtitle": "A testreszabáshoz navigálj a MyTube beállításokra"
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",

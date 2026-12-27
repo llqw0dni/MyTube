@@ -11,17 +11,17 @@
             "exportDownloads": "Save backup to Downloads",
             "export": "Choose where to save",
             "importDownloads": "Restore from Downloads",
-            "noDownloads": "No WeTube backups found in Downloads.",
+            "noDownloads": "No MyTube backups found in Downloads.",
             "import": "Import settings from a file",
             "importFileManager": "Import with a file manager",
-            "confirmTitle": "Restore WeTube settings?",
+            "confirmTitle": "Restore MyTube settings?",
             "confirmText": "This replaces the settings included in the file.",
             "cancel": "Cancel",
             "restore": "Restore settings",
             "saved": "Settings backup saved.",
             "savedDownloads": "Saved in Downloads as {{filename}}.",
             "permissionDenied": "Allow storage access to use Downloads.",
-            "restored": "Settings restored. Reopen WeTube to apply all changes.",
+            "restored": "Settings restored. Reopen MyTube to apply all changes.",
             "unavailable": "This device has no compatible document picker.",
             "error": "The settings file could not be saved or restored."
         },
@@ -77,7 +77,7 @@
                     "longPress": "Enable Long Press Actions",
                     "shorts": "Enable Shorts",
                     "videoPreviews": "Enable Video Previews",
-                    "ttWelcomeMsg": "Show WeTube Welcome Message",
+                    "ttWelcomeMsg": "Show MyTube Welcome Message",
                     "guestSignInReminder": "Show Guest Sign In Reminder",
                     "reloadHomeOnStartup": "Reload Home on Startup"
                 }
@@ -105,7 +105,7 @@
                             "showSpeedCtrlBtn": "Show Speed Controls Button",
                             "addMPBtn": "Show Mini Player Button",
                             "swapMPWithPIP": "Swap Mini Player Button with PiP Button",
-                            "useWeTubeSpeedMenu": "Use WeTube Speed in Playback Settings",
+                            "useWeTubeSpeedMenu": "Use MyTube Speed in Playback Settings",
                             "showMiniPlayerMenu": "Show Mini Player in Playback Settings",
                             "preferPipMenu": "Prefer Picture in Picture in Playback Settings"
                         }
@@ -189,7 +189,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Launch To on Startup",
-                        "subtitle": "Choose the default page WeTube opens to on startup"
+                        "subtitle": "Choose the default page MyTube opens to on startup"
                     },
                     "categories": {
                         "search": "Search",
@@ -225,8 +225,8 @@
                 }
             },
             "updater": {
-                "title": "WeTube Updater",
-                "menuSubtitle": "Manage WeTube updates",
+                "title": "MyTube Updater",
+                "menuSubtitle": "Manage MyTube updates",
                 "versionSubtitle": "Current version: {{version}}",
                 "options": {
                     "checkForUpdates": "Check for updates",
@@ -234,7 +234,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -246,15 +246,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             }
@@ -265,24 +265,24 @@
             "unblock": "Unblock channel"
         },
         "support": {
-            "title": "Support WeTube",
-            "intro": "WeTube is free and independently developed.",
+            "title": "Support MyTube",
+            "intro": "MyTube is free and independently developed.",
             "invitation": "If you enjoy using it, consider supporting its continued development with Monero."
         },
         "about": {
             "title": "About and Licenses",
-            "attribution": "WeTube is based on TizenTube and TizenTube Cobalt by Reis Can (reisxd) and upstream contributors. It uses Cobalt and Chromium.",
-            "license": "The WeTube modifications are distributed under the GNU General Public License, version 3. See the license below."
+            "attribution": "MyTube is based on TizenTube and TizenTube Cobalt by Reis Can (reisxd) and upstream contributors. It uses Cobalt and Chromium.",
+            "license": "The MyTube modifications are distributed under the GNU General Public License, version 3. See the license below."
         },
         "ttSettings": {
-            "title": "WeTube Settings",
+            "title": "MyTube Settings",
             "attribution": "Created by Reis Can (reisxd) · Forked by @llqw0dni",
-            "summary": "Open WeTube Settings"
+            "summary": "Open MyTube Settings"
         }
     },
     "welcomeMsg": {
-        "title": "Welcome to WeTube",
-        "subtitle": "Go to settings and click on WeTube Settings for settings."
+        "title": "Welcome to MyTube",
+        "subtitle": "Go to settings and click on MyTube Settings for settings."
     },
     "sponsorblock": {
         "segments": {
@@ -313,7 +313,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",
@@ -335,7 +335,7 @@
         }
     },
     "videoMenu": {
-        "blockChannel": "Block channel in WeTube",
+        "blockChannel": "Block channel in MyTube",
         "notInterested": "Not interested",
         "dontRecommendChannel": "Don't recommend channel",
         "play": "Play",

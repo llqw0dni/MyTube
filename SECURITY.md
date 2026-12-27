@@ -1,8 +1,8 @@
 # Security policy
 
-The latest stable Android TV release receives security fixes. Download from the [official GitHub releases](https://github.com/llqw0dni/WeTube/releases/latest). Published ARM64 APKs use the WeTube release signing identity.
+The latest stable Android TV release receives security fixes. Download from the [official GitHub releases](https://github.com/llqw0dni/MyTube/releases/latest). Published ARM64 APKs use the MyTube release signing identity.
 
-Report suspected vulnerabilities privately through [GitHub’s security reporting form](https://github.com/llqw0dni/WeTube/security/advisories/new). Include the affected version, potential impact and reproduction steps. Use redacted logs and test data. Keep signing keys, account tokens and personal details out of reports.
+Report suspected vulnerabilities privately through [GitHub’s security reporting form](https://github.com/llqw0dni/MyTube/security/advisories/new). Include the affected version, potential impact and reproduction steps. Use redacted logs and test data. Keep signing keys, account tokens and personal details out of reports.
 
 ## Verify the APK
 
@@ -17,4 +17,4 @@ The SHA-256 fingerprint of the 2.0.14 signing certificate is `c07cdb71f2b5f66e65
 
 ## Source and reproducibility
 
-The [Android build guide](https://github.com/llqw0dni/WeTube/blob/build/wetube/android/README.md) documents the pinned upstream commit, bundled userscript, Android build and release signing. The pinned source and dependency lockfile provide a build baseline. Independent byte-for-byte reproduction of the published APK has not been established. A repeatable verification would need to capture exact host and toolchain inputs, compare two clean unsigned outputs, and account for packaging timestamps, alignment and the release signature.
+The [Android build guide](https://github.com/llqw0dni/MyTube/blob/build/wetube/android/README.md) documents the pinned upstream commit, bundled userscript, Android build and release signing. The pinned source and dependency lockfile provide a build baseline. Independent byte-for-byte reproduction of the published APK has not been established. A repeatable verification would need to capture exact host and toolchain inputs, compare two clean unsigned outputs, and account for packaging timestamps, alignment and the release signature.

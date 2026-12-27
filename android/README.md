@@ -1,11 +1,11 @@
-# WeTube for Android TV
+# MyTube for Android TV
 
 The Android source preparation script pins the upstream Cobalt v2.0.3 release at
 `9809b5aae6d820c852bc6cf7095304fb1c92f31a`. It embeds this repository's
 Rollup output in the native client. Cobalt executes it in the main YouTube TV
 document and the built app does not fetch a userscript from a CDN.
 
-On the WeTube checkout, use Node.js 22 and build with the locked dependencies.
+On the MyTube checkout, use Node.js 22 and build with the locked dependencies.
 
 ```powershell
 Push-Location mods
@@ -20,7 +20,7 @@ its Android build dependencies and depot_tools. Use the upstream checkout and
 `gclient` setup from the [Cobalt Linux build guide](https://github.com/reisxd/TizenTubeCobalt/blob/9809b5aae6d820c852bc6cf7095304fb1c92f31a/cobalt/site/docs/development/setup-linux.md),
 with `https://github.com/reisxd/TizenTubeCobalt.git` as the solution URL. Then run
 the following from the Cobalt `src` directory. Replace the path with the
-WeTube checkout containing the built bundle.
+MyTube checkout containing the built bundle.
 
 Set `target_os = ["android"]` in the workspace's `.gclient` file so that
 `gclient` fetches the Android SDK, NDK and Java dependencies. On Ubuntu, install
@@ -30,14 +30,14 @@ the host dependencies with `build/install-build-deps.sh --android --no-prompt`.
 git checkout --detach 9809b5aae6d820c852bc6cf7095304fb1c92f31a
 gclient sync --no-history --nohooks -r "src@$(git rev-parse HEAD)"
 gclient runhooks
-node /path/to/WeTube/android/prepare-cobalt.cjs .
+node /path/to/MyTube/android/prepare-cobalt.cjs .
 export PATH="$PWD/buildtools/linux64:$PATH"
 python3 cobalt/build/gn.py -p android-arm64 -c gold --no-rbe
 ```
 
 Cobalt's APK target uses the Android debug keystore during packaging. For a
 workspace at `~/cobalt/src`, generate it once at `~/.android/debug.keystore`
-if the file is absent. This key is independent of the WeTube signing key.
+if the file is absent. This key is independent of the MyTube signing key.
 
 ```bash
 mkdir -p ~/.android
@@ -63,11 +63,11 @@ other than `wetube`.
 ./android/sign-apk.ps1 -InputApk ./Cobalt.apk -OutputApk ./WeTube-arm64.apk -BuildTools <build-tools-directory> -Keystore <private-keystore>
 ```
 
-WeTube uses the Android application ID `io.github.llqw0dni.wetube` and has
+MyTube uses the Android application ID `io.github.llqw0dni.wetube` and has
 its own app data. Android treats builds with a different application ID as
-separate installs. Updates to WeTube must use the same signing key.
+separate installs. Updates to MyTube must use the same signing key.
 
-WeTube sets Android version name and code from [version.json](./version.json). Bump both before each public APK release and use the matching Git tag.
+MyTube sets Android version name and code from [version.json](./version.json). Bump both before each public APK release and use the matching Git tag.
 
 Before each release, review the Features section of the public README against
 the shipped app. Update the default-branch and build-branch copies for additions,
@@ -76,7 +76,7 @@ in the GitHub release notes.
 
 ## Release verification and repeatable builds
 
-Keep the release signing key outside the source tree. Use the same WeTube
+Keep the release signing key outside the source tree. Use the same MyTube
 release certificate and application ID when upgrading an official build in
 place. The published certificate fingerprint and APK verification commands
 are in [SECURITY.md](../SECURITY.md).

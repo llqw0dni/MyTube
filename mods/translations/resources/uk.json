@@ -143,7 +143,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Сторінка запуску",
-                        "subtitle": "Виберіть сторінку, яка відкриватиметься під час запуску WeTube"
+                        "subtitle": "Виберіть сторінку, яка відкриватиметься під час запуску MyTube"
                     },
                     "categories": {
                         "search": "Пошук",
@@ -192,8 +192,8 @@
                 }
             },
             "updater": {
-                "title": "Оновлення WeTube",
-                "menuSubtitle": "Керування оновленнями WeTube",
+                "title": "Оновлення MyTube",
+                "menuSubtitle": "Керування оновленнями MyTube",
                 "versionSubtitle": "Поточна версія: {{version}}",
                 "options": {
                     "checkForUpdates": "Перевірити оновлення",
@@ -201,7 +201,7 @@
                 },
                 "updateAvailable": {
                     "title": "Доступне оновлення",
-                    "subtitle": "Доступна нова версія WeTube: {{latestVersion}}, поточна версія: {{currentVersion}}"
+                    "subtitle": "Доступна нова версія MyTube: {{latestVersion}}, поточна версія: {{currentVersion}}"
                 },
                 "releaseDate": "Дата випуску: {{date}}",
                 "updateNow": {
@@ -213,27 +213,27 @@
                     "subtitle": "Перевірити наявність оновлень пізніше."
                 },
                 "upToDate": {
-                    "title": "WeTube оновлено",
-                    "subtitle": "Ви використовуєте найновішу версію WeTube ({{version}})."
+                    "title": "MyTube оновлено",
+                    "subtitle": "Ви використовуєте найновішу версію MyTube ({{version}})."
                 },
                 "checkFailed": {
-                    "title": "Не вдалося перевірити оновлення WeTube",
+                    "title": "Не вдалося перевірити оновлення MyTube",
                     "subtitle": "Не вдалося перевірити наявність оновлень."
                 },
                 "downloading": {
-                    "title": "Оновлення WeTube",
+                    "title": "Оновлення MyTube",
                     "subtitle": "Оновлення завантажується. Зачекайте..."
                 }
             }
         },
         "ttSettings": {
-            "title": "Налаштування WeTube",
-            "summary": "Відкрити налаштування WeTube"
+            "title": "Налаштування MyTube",
+            "summary": "Відкрити налаштування MyTube"
         }
     },
     "welcomeMsg": {
-        "title": "Ласкаво просимо до WeTube",
-        "subtitle": "Перейдіть у налаштування та натисніть «Налаштування WeTube»."
+        "title": "Ласкаво просимо до MyTube",
+        "subtitle": "Перейдіть у налаштування та натисніть «Налаштування MyTube»."
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Картинка в картинці (PiP)",
         "previous": "Попереднє відео",
         "next": "Наступне відео",
-        "withWeTube": "з WeTube",
+        "withWeTube": "з MyTube",
         "share": {
             "title": "Поділитися",
             "button": "Поділитися",

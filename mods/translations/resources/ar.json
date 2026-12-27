@@ -186,8 +186,8 @@
                 }
             },
             "updater": {
-                "title": "أداة تحديث WeTube",
-                "menuSubtitle": "إدارة تحديثات WeTube",
+                "title": "أداة تحديث MyTube",
+                "menuSubtitle": "إدارة تحديثات MyTube",
                 "versionSubtitle": "الإصدار الحالي: {{version}}",
                 "options": {
                     "checkForUpdates": "التحقق من التحديثات",
@@ -195,7 +195,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of WeTube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of MyTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -207,15 +207,15 @@
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "WeTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of WeTube."
+                    "title": "MyTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of MyTube."
                 },
                 "checkFailed": {
-                    "title": "WeTube update check failed",
+                    "title": "MyTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
-                    "title": "WeTube Update",
+                    "title": "MyTube Update",
                     "subtitle": "Downloading update, please wait..."
                 }
             },
@@ -227,13 +227,13 @@
             }
         },
         "ttSettings": {
-            "title": "WeTube إعدادات",
-            "summary": "فتح إعدادات WeTube"
+            "title": "MyTube إعدادات",
+            "summary": "فتح إعدادات MyTube"
         }
     },
     "welcomeMsg": {
-        "title": "مرحبًا بك في WeTube",
-        "subtitle": "انتقل إلى الإعدادات واضغط على إعدادات WeTube."
+        "title": "مرحبًا بك في MyTube",
+        "subtitle": "انتقل إلى الإعدادات واضغط على إعدادات MyTube."
     },
     "sponsorblock": {
         "segments": {
@@ -264,7 +264,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withWeTube": "with WeTube",
+        "withWeTube": "with MyTube",
         "share": {
             "title": "Share",
             "button": "Share",
