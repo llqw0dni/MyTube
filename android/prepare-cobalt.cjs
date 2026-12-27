@@ -69,7 +69,7 @@ const changes = new Map([
     'application_label %}TizenTube', 'application_label %}MyTube'),
     'android:icon="@mipmap/ic_app"', 'android:icon="@mipmap/ic_wetube" android:roundIcon="@mipmap/ic_wetube"'), '@drawable/app_banner', '@drawable/wetube_banner'),
     '<activity android:name="dev.cobalt.app.MainActivity"',
-    '<activity android:name="dev.cobalt.app.MainActivity" android:icon="@mipmap/ic_wetube"'),
+    '<activity android:name="dev.cobalt.app.MainActivity" android:icon="@mipmap/ic_wetube" android:banner="@drawable/wetube_banner"'),
     'android:debuggable="true"', 'android:debuggable="false"'),
     '<profileable android:shell="true" android:enabled="true" />', '')],
   [resources, replace(original(resources), '    "java/res/mipmap-hdpi/ic_app.png",',
