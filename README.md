@@ -1,5 +1,6 @@
 <p align="center"><img src="./assets/mytube-mark.svg" width="112" alt="MyTube logo"></p>
 <h1 align="center">MyTube</h1>
+<p align="center"><a href="https://github.com/llqw0dni/MyTube/releases" title="APK downloads across all public releases, including repeat downloads"><img src="https://raw.githubusercontent.com/llqw0dni/MyTube/download-count/downloads.svg" width="190" height="26" alt="Total MyTube APK downloads" referrerpolicy="no-referrer"></a></p>
 <p align="center"><strong>YouTube on your terms.</strong></p>
 <p align="center"><a href="https://llqw0dni.github.io/MyTube/">Website</a> · <a href="https://github.com/llqw0dni/MyTube/releases/latest/download/WeTube-arm64.apk">Download APK</a> · <a href="./CHANGELOG.md">Changelog</a> · <a href="./ROADMAP.md">Roadmap</a> · <a href="https://github.com/llqw0dni/MyTube/issues">Issues</a></p>
 
@@ -55,7 +56,7 @@ Open **MyTube Settings** in the YouTube TV settings menu.
 
 ## MyTube on Android TV
 
-![MyTube Settings in the native YouTube TV interface, showing Ad Block, SponsorBlock, DeArrow and Blocked Channels](./assets/wetube-settings-android-tv.jpg)
+![MyTube Settings in the native YouTube TV interface, showing Ad Block, SponsorBlock, DeArrow and Blocked Channels](./assets/mytube-settings-android-tv.jpg)
 
 [**Try the interactive DeArrow comparison**](https://llqw0dni.github.io/MyTube/#dearrow-comparison) · [See the full screenshot showcase](https://llqw0dni.github.io/MyTube/#screenshots)
 

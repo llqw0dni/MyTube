@@ -54,7 +54,7 @@ app = {
     "softwareVersion": tag[1:],
     "url": url,
     "downloadUrl": apk,
-    "screenshot": url + "assets/wetube-settings-android-tv.jpg",
+    "screenshot": url + "assets/mytube-settings-android-tv.jpg",
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
 }
 values = {
@@ -75,7 +75,7 @@ output.mkdir(parents=True, exist_ok=True)
 for name in ("style.css", "comparison.js", "robots.txt", "sitemap.xml"):
     shutil.copyfile(repo / "site" / name, output / name)
 (output / "assets").mkdir(exist_ok=True)
-for name in ("mytube-mark.svg", "wetube-settings-android-tv.jpg", "backup-restore-android-tv.png"):
+for name in ("mytube-mark.svg", "mytube-settings-android-tv.jpg", "backup-restore-android-tv.webp"):
     shutil.copyfile(repo / "assets" / name, output / "assets" / name)
 
 shutil.copytree(repo / "assets/showcase", output / "assets/showcase", dirs_exist_ok=True)
