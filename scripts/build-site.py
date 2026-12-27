@@ -18,6 +18,12 @@ def render_notes(body):
 
     for line in body.splitlines():
         content = html.escape(line.strip().replace("**", ""))
+        content = re.sub(
+            r"\[download Family ARMv7 Beta\]\(https://github\.com/llqw0dni/MyTube/releases/download/"
+            r"v[0-9]+\.[0-9]+\.[0-9]+-armv7-beta\.[0-9]+/MyTube-family-armv7\.apk\)",
+            '<a href="#family">download Family ARMv7 Beta</a>',
+            content,
+        )
         if content.startswith("- "):
             items.append("<li>" + content[2:] + "</li>")
             continue

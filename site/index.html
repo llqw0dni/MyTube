@@ -37,7 +37,7 @@
       </div>
       <figure class="screen">
         <img src="assets/mytube-settings-android-tv.jpg" width="1600" height="900" alt="MyTube Settings alongside the YouTube TV settings menu, with Ad Block, SponsorBlock, DeArrow and Blocked Channels visible" fetchpriority="high">
-        <figcaption>MyTube Settings preview on NVIDIA Shield TV Pro</figcaption>
+        <figcaption>MyTube Settings on NVIDIA Shield TV Pro</figcaption>
       </figure>
     </section>
     <section class="wrap section" id="features">
@@ -123,7 +123,10 @@
         <h3>ARMv7 — Beta 1</h3>
         <p>For devices running Android 7.0 or later that list <code>armeabi-v7a</code> without <code>arm64-v8a</code>. The 2.0.14 ARMv7 beta installed and loaded its native library in an emulator, and one community tester reported it working. Initial owner testing reported successful installation and operation on the 32-bit KPN TV+ Box (Sagemcom DIW7022) running Android 14. Broader feature testing and other KPN models remain open.</p>
         <p>Install this beta manually over ARMv7 2.0.14. Starting with 2.0.15, ARMv7 update checks use the beta channel for newer base versions. Install a newer beta of the same version manually.</p>
-        <div class="actions"><a class="button secondary" href="https://github.com/llqw0dni/MyTube/releases/download/v2.0.17-armv7-beta.1/WeTube-armv7.apk">Download ARMv7 Beta</a><a href="https://github.com/llqw0dni/MyTube/releases/download/v2.0.17-armv7-beta.1/SHA256SUMS.txt">SHA-256 checksum</a><a href="https://github.com/llqw0dni/MyTube/releases/tag/v2.0.17-armv7-beta.1">Beta notes</a></div>
+        <div class="actions"><a class="button secondary" href="https://github.com/llqw0dni/MyTube/releases/download/v2.0.20-armv7-beta.1/WeTube-armv7.apk">Download ARMv7 Beta</a><a href="https://github.com/llqw0dni/MyTube/releases/download/v2.0.20-armv7-beta.1/SHA256SUMS.txt">SHA-256 checksum</a><a href="https://github.com/llqw0dni/MyTube/releases/tag/v2.0.20-armv7-beta.1">Beta notes</a></div>
+        <h3 id="family">Family builds</h3>
+        <p>For a quieter setup on shared TVs, DeArrow starts on. SponsorBlock, startup update checks and the welcome message start off. Existing settings take precedence.</p>
+        <div class="actions"><a class="button secondary" href="https://github.com/llqw0dni/MyTube/releases/download/v2.0.20-armv7-beta.1/MyTube-family-armv7.apk">Family ARMv7 · 32-bit beta</a><a href="https://github.com/llqw0dni/MyTube/releases/download/v2.0.20/MyTube-family-arm64.apk">Family ARM64 · 64-bit</a></div>
       </div>
       <ol>
         <li>From a computer with authorized ADB access to your TV, run <code>adb shell getprop ro.product.cpu.abilist</code>. Choose ARM64 Stable if <code>arm64-v8a</code> appears. Choose ARMv7 Beta if <code>armeabi-v7a</code> appears without <code>arm64-v8a</code>.</li>
@@ -133,7 +136,7 @@
       </ol>
     </section>
     <section class="wrap section split" id="changes">
-      <div><h2>Latest stable release</h2><p>MyTube was previously called WeTube. The 2.0.17 downloads still use the earlier name.</p><p class="platform">@@VERSION@@ · <time datetime="@@RELEASE_DATE@@">@@RELEASE_DATE@@</time></p><p><a href="@@RELEASE_URL@@">Release notes on GitHub ↗</a></p><p><a href="https://github.com/llqw0dni/MyTube/blob/main/CHANGELOG.md">Full changelog ↗</a></p></div>
+      <div><h2>Latest stable release</h2><p>Upgrading from WeTube? Install the matching signed APK over your existing app to keep your settings. Standard downloads retain the original filenames.</p><p class="platform">@@VERSION@@ · <time datetime="@@RELEASE_DATE@@">@@RELEASE_DATE@@</time></p><p><a href="@@RELEASE_URL@@">Release notes on GitHub ↗</a></p><p><a href="https://github.com/llqw0dni/MyTube/blob/main/CHANGELOG.md">Full changelog ↗</a></p></div>
       <div class="release" tabindex="0" aria-label="Release notes">@@RELEASE_NOTES@@</div>
     </section>
     <section class="wrap section" id="faq">
