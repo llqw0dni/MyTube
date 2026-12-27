@@ -1,4 +1,4 @@
-name: Deploy WeTube website
+name: Deploy MyTube website
 on:
   push:
     branches: [main]
@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          gh api repos/llqw0dni/WeTube/releases/latest | python3 scripts/build-site.py _site
+          gh api repos/llqw0dni/MyTube/releases/latest | python3 scripts/build-site.py _site
           printf 'html_sha256=%s\n' "$(sha256sum _site/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Check desktop and mobile layouts
         run: |
@@ -83,7 +83,7 @@ jobs:
         run: |
           set -o pipefail
           for attempt in 1 2 3 4 5; do
-            if received=$(curl -fsS --max-time 10 "https://llqw0dni.github.io/WeTube/?run=$GITHUB_RUN_ID-$attempt" |
+            if received=$(curl -fsS --max-time 10 "https://llqw0dni.github.io/MyTube/?run=$GITHUB_RUN_ID-$attempt" |
                 sha256sum | cut -d' ' -f1) && [[ "$received" == "$EXPECTED_SHA256" ]]; then
               echo "The live homepage matches the built artifact."
               exit 0

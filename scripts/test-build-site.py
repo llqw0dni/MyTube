@@ -54,9 +54,9 @@ class ReleaseRefreshTest(unittest.TestCase):
             generated = (Path(output) / "index.html").read_text()
             page = Page()
             page.feed(generated)
-            canonical = "https://llqw0dni.github.io/WeTube/"
-            assets = "https://github.com/llqw0dni/WeTube/releases/download/v2.0.15/"
-            notes = "https://github.com/llqw0dni/WeTube/releases/tag/v2.0.15"
+            canonical = "https://llqw0dni.github.io/MyTube/"
+            assets = "https://github.com/llqw0dni/MyTube/releases/download/v2.0.15/"
+            notes = "https://github.com/llqw0dni/MyTube/releases/tag/v2.0.15"
             self.assertIn("Stable 2.0.15", generated)
             self.assertIn("2027-01-02", generated)
             self.assertIn('<li>Release fixture &amp; &lt;script&gt;literal text&lt;/script&gt;</li>', generated)

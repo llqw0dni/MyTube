@@ -36,18 +36,18 @@ release = json.load(sys.stdin)
 tag = release["tag_name"]
 if release["draft"] or release["prerelease"] or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
     raise SystemExit("Expected a stable versioned release")
-prefix = "https://github.com/llqw0dni/WeTube/releases/"
+prefix = "https://github.com/llqw0dni/MyTube/releases/"
 asset_names = {asset["name"] for asset in release["assets"]}
 if "WeTube-arm64.apk" not in asset_names:
     raise SystemExit("Stable release is missing the canonical ARM64 asset")
-url = "https://llqw0dni.github.io/WeTube/"
+url = "https://llqw0dni.github.io/MyTube/"
 apk = prefix + f"download/{tag}/WeTube-arm64.apk"
 release_url = prefix + f"tag/{tag}"
 checksum = prefix + f"download/{tag}/SHA256SUMS.txt" if "SHA256SUMS.txt" in asset_names else release_url
 app = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "WeTube",
+    "name": "MyTube",
     "description": "YouTube on your terms. A community-oriented Android TV client based on TizenTube Cobalt.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Android TV",
@@ -75,7 +75,7 @@ output.mkdir(parents=True, exist_ok=True)
 for name in ("style.css", "comparison.js", "robots.txt", "sitemap.xml"):
     shutil.copyfile(repo / "site" / name, output / name)
 (output / "assets").mkdir(exist_ok=True)
-for name in ("wetube-mark.svg", "wetube-settings-android-tv.jpg", "backup-restore-android-tv.png"):
+for name in ("mytube-mark.svg", "wetube-settings-android-tv.jpg", "backup-restore-android-tv.png"):
     shutil.copyfile(repo / "assets" / name, output / "assets" / name)
 
 shutil.copytree(repo / "assets/showcase", output / "assets/showcase", dirs_exist_ok=True)
