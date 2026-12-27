@@ -1,11 +1,17 @@
 # MyTube changelog
 
-## Unreleased
+## 2.0.20 · 2026-12-27
 
 ### Changed
 
-- Rename the project to MyTube. The Android TV icon uses the YouTube play symbol with a subtle multicolour border. The existing package ID, backup format and signing identity remain in place.
-- Use the MyTube repository for future update checks. Older versions may require a manual in-place update after the rename.
+- WeTube is now MyTube. The app name, translated menus, notifications and update checks use the new name.
+- The Android TV shelf shows the familiar YouTube logo with a subtle multicolour border. The app label remains MyTube.
+- New backups use MyTube filenames. Restore recognizes both MyTube and WeTube backup names.
+- MyTube checks the renamed GitHub repository for updates. Older builds may need a manual in-place upgrade.
+
+### Fixed
+
+- Apply the same wide banner to the app and launcher activity so Android TV launchers can display the correct artwork.
 
 ## 2.0.17 · 2026-12-27
 

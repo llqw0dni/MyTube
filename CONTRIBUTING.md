@@ -1,6 +1,6 @@
 # Contributing to MyTube
 
-MyTube is in maintenance following the 2.0.14 release. The current priorities are bug fixes, upstream compatibility, security updates, and community feedback.
+MyTube is in maintenance. The current priorities are bug fixes, upstream compatibility, security updates, and community feedback.
 
 - Use the [bug report form](https://github.com/llqw0dni/MyTube/issues/new?template=bug.yml) for reproducible issues. Include the app version, device model, Android version, expected result and actual result. Remove account information and credentials from attachments.
 - Use the [feature request form](https://github.com/llqw0dni/MyTube/issues/new?template=feature.yml) to describe a use case for future consideration. The [roadmap](ROADMAP.md) tracks priorities.
