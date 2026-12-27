@@ -33,16 +33,6 @@ Use your TV’s sideloading flow, or run `adb install -r WeTube-arm64.apk` or `a
 
 Family builds keep DeArrow titles and thumbnails on and default SponsorBlock, startup update checks and the welcome message to off. Saved preferences override these defaults. Both variants share one installation and signing identity. Manual update checks can install the standard build. To turn off startup checks in either variant, open **MyTube Settings → MyTube Updater → Check for updates on startup**.
 
-## Why I built MyTube
-
-I first subscribed to YouTube Premium around 2020. My biggest frustration was still having to reach for the remote to skip sponsor segments in the middle of videos.
-
-Then I discovered SponsorBlock. I ran a self-hosted setup for a long time, and it worked great for skipping sponsors. The catch was that I couldn’t play Shorts while the SponsorBlock device was connected. I also wanted DeArrow on my TV so I could see community-written titles and thumbnails before deciding what to watch.
-
-TizenTube Cobalt looked like it had almost everything I wanted, including the familiar YouTube TV interface. On my setup, though, I couldn’t get SponsorBlock or DeArrow to work. When YouTube cancelled my Indian Premium subscription and then my Turkish one, I decided it was time to build something myself.
-
-I built MyTube on top of TizenTube Cobalt so my family could pick up the remote and feel right at home. That includes watching on compatible boxes from our TV provider, where I can install the app over ADB. My goal is to give anyone watching YouTube on TV a premium experience with fewer interruptions, clearer choices and more control, all for free.
-
 **Why the name MyTube?** I wanted a more personal name for the app I built for my family. I renamed WeTube to MyTube to avoid confusion with similarly named projects such as WeTrakr. MyTube is independent and has no affiliation with WeTrakr.
 
 ## Features
