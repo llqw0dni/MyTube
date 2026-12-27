@@ -1,5 +1,23 @@
 # WeTube changelog
 
+## 2.0.17 · 2026-12-27
+
+### Fixed
+
+- Restore the two follow-up labels after choosing **Not interested** on a video. WeTube now reads YouTube’s nested reason text and pairs each option with its own feedback token.
+- Skip incomplete options so blank buttons cannot appear.
+
+### Added
+
+- Optional Family builds for shared TVs. They keep the familiar TV experience with DeArrow titles and thumbnails enabled, SponsorBlock off, startup update checks off and the welcome message hidden.
+- These are defaults for unset preferences. Existing settings take precedence. Both variants use the same package and signing identity, so they replace each other. Manual update checks can install the standard build.
+
+### Verification
+
+- All four APKs passed signature, architecture and integrity checks. All 33 automated checks passed.
+- On a Shield TV Pro running Android 9, the standard ARM64 build retained the signed-in session and displayed both feedback reasons. D-pad focus moved between them. The test stopped before submitting a reason.
+- Physical testing of the 2.0.17 family builds and ARMv7 runtime remains pending. ARMv7 is beta.
+
 ## 2.0.16 · 2026-12-23
 
 ### Changed

@@ -9,18 +9,24 @@ I started WeTube so my family could use the familiar YouTube TV interface on com
 
 WeTube is free and developed independently of YouTube. For a comparison of the interface approaches taken by WeTube, SmartTube and TizenTube Cobalt, see the [website FAQ](https://llqw0dni.github.io/WeTube/#faq).
 
-WeTube 2.0.16 improves native update handling and reduces redundant DeArrow shelf scans. ARM64 is stable and ARMv7 remains beta.
+WeTube 2.0.17 fixes blank feedback options and adds optional family defaults. ARM64 is stable and ARMv7 remains beta.
 
 ## Download
 
 | Build | Use it when Android reports | Downloads |
 | --- | --- | --- |
 | **ARM64 — Stable** | `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/latest/download/WeTube-arm64.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/latest/download/SHA256SUMS.txt) |
-| **ARMv7 — Beta 1** | `armeabi-v7a` without `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.16-armv7-beta.1/WeTube-armv7.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/download/v2.0.16-armv7-beta.1/SHA256SUMS.txt) · [Beta notes](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.16-armv7-beta.1) |
+| **ARMv7 — Beta 1** | `armeabi-v7a` without `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.17-armv7-beta.1/WeTube-armv7.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/download/v2.0.17-armv7-beta.1/SHA256SUMS.txt) · [Beta notes](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.17-armv7-beta.1) |
 
-On a computer with authorized ADB access to your TV, run `adb shell getprop ro.product.cpu.abilist` to see the ABIs Android can run. Choose ARM64 Stable if both ARM ABIs are listed. Both packages require Android 7.0 (API 24) or later. Initial owner testing confirmed installation and basic operation on the KPN TV+ Box (Sagemcom DIW7022) with 32-bit Android 14. Broader feature testing and other KPN models remain open. ARMv7 has a separate beta update channel for newer base versions. Same-version beta updates require manual installation.
+On a computer with authorized ADB access to your TV, run `adb shell getprop ro.product.cpu.abilist` to see the ABIs Android can run. Choose ARM64 Stable if both ARM ABIs are listed. All builds require Android 7.0 (API 24) or later. Initial owner testing confirmed installation and basic operation on the KPN TV+ Box (Sagemcom DIW7022) with 32-bit Android 14. Broader feature testing and other KPN models remain open. ARMv7 has a separate beta update channel for newer base versions. Same-version beta updates require manual installation.
 
 Use your TV’s sideloading flow, or run `adb install -r WeTube-arm64.apk` or `adb install -r WeTube-armv7.apk` for the selected build. Downloader code [`3577273`](https://aftv.news/3577273) serves ARM64 Stable. See [APK verification](./SECURITY.md) for signing information and [privacy documentation](./PRIVACY.md) for what WeTube stores and sends.
+
+### Family builds
+
+For shared TVs, choose [Family ARM64](https://github.com/llqw0dni/WeTube/releases/download/v2.0.17/WeTube-family-arm64.apk) or [Family ARMv7 Beta](https://github.com/llqw0dni/WeTube/releases/download/v2.0.17-armv7-beta.1/WeTube-family-armv7.apk). Each architecture’s checksum file above covers both variants.
+
+Family builds keep DeArrow titles and thumbnails on and default SponsorBlock, startup update checks and the welcome message to off. Saved preferences override these defaults. Both variants share one installation and signing identity. Manual update checks can install the standard build. To turn off startup checks in either variant, open **WeTube Settings → WeTube Updater → Check for updates on startup**.
 
 ## Features
 
@@ -65,7 +71,7 @@ displaying video.
 ARM64 is the stable channel. ARMv7 is a separate beta channel for Android
 7.0 or later with `armeabi-v7a`. A community tester confirmed the prior
 2.0.14 ARMv7 beta on a device with ABI list `armeabi-v7a,armeabi`.
-Initial owner testing on the KPN DIW7022 with 32-bit Android 14 confirmed successful installation and basic operation. Full feature testing remains ongoing. Install the 2.0.16 ARMv7 beta manually over 2.0.14.
+Initial owner testing on the KPN DIW7022 with 32-bit Android 14 confirmed successful installation and basic operation. Full feature testing remains ongoing. Install the current ARMv7 beta manually over 2.0.14.
 Starting with 2.0.15, ARMv7 update checks use the beta channel.
 [Community device report](https://github.com/llqw0dni/WeTube/issues/1#issuecomment-7651014895)
 
