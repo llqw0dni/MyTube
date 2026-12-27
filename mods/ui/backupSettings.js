@@ -51,7 +51,7 @@ export async function pickBackupFile(operation, filename = '') {
             const files = JSON.parse(result.slice('downloads:'.length));
             if (!files.length) return status('noDownloads');
             showModal(t('settings.backup.importDownloads'), overlayPanelItemListRenderer(
-                files.map(name => buttonItem({ title: name.replace(/^WeTube-settings-?|\.json$/g, '') || name }, {}, [
+                files.map(name => buttonItem({ title: name.replace(/^(?:MyTube|WeTube)-settings-?|\.json$/g, '') || name }, {}, [
                     { customAction: { action: 'IMPORT_WETUBE_DOWNLOADS', parameters: { filename: name } } },
                 ])), 0), 'wetube-backup-downloads');
             return;

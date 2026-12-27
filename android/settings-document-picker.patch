@@ -209,7 +209,7 @@
 +  }
 +
 +  private boolean isSettingsBackupName(String name) {
-+    return name != null && name.startsWith("WeTube-settings") && name.endsWith(".json");
++    return name != null && (name.startsWith("MyTube-settings") || name.startsWith("WeTube-settings")) && name.endsWith(".json");
 +  }
 +
 +  private void accessSettingsDownloads(boolean list, String filename) {
@@ -219,8 +219,8 @@
 +      if (android.os.Build.VERSION.SDK_INT >= 29) {
 +        android.net.Uri downloads = android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI;
 +        try (android.database.Cursor cursor = getContentResolver().query(downloads,
-+            new String[] {"_id", "_display_name"}, "_display_name LIKE ?",
-+            new String[] {"WeTube-settings%.json"}, "date_modified DESC")) {
++            new String[] {"_id", "_display_name"}, "(_display_name LIKE ? OR _display_name LIKE ?)",
++            new String[] {"MyTube-settings%.json", "WeTube-settings%.json"}, "date_modified DESC")) {
 +          if (cursor == null) throw new java.io.IOException();
 +          while (cursor.moveToNext()) {
 +            String name = cursor.getString(1);
@@ -260,7 +260,7 @@
 +  private String settingsBackupBasename() {
 +    java.text.SimpleDateFormat timestamp =
 +        new java.text.SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", java.util.Locale.ROOT);
-+    return "WeTube-settings-" + timestamp.format(new java.util.Date());
++    return "MyTube-settings-" + timestamp.format(new java.util.Date());
 +  }
 +
 +  private void writeSettingsToDownloads(byte[] bytes) {
