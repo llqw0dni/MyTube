@@ -9,7 +9,9 @@ I started MyTube so my family could use the familiar YouTube TV interface on com
 
 MyTube is free and developed independently of YouTube. For a comparison of the interface approaches taken by MyTube, SmartTube and TizenTube Cobalt, see the [website FAQ](https://llqw0dni.github.io/MyTube/#faq).
 
-MyTube was previously called WeTube. The current 2.0.17 APKs still use the previous name. Version 2.0.17 fixes blank feedback options and adds optional family defaults. ARM64 is stable and ARMv7 remains beta.
+**Why MyTube?** I wanted a more personal name for the app I built for my family. I renamed WeTube to MyTube to avoid confusion with similarly named projects such as WeTrakr. MyTube is independent and has no affiliation with WeTrakr.
+
+The current 2.0.17 APKs still use the previous name. Version 2.0.17 fixes blank feedback options and adds optional family defaults. ARM64 is stable and ARMv7 remains beta.
 
 ## Download
 
