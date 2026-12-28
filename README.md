@@ -8,7 +8,7 @@ MyTube is an independently developed, community-oriented Android TV project base
 
 MyTube is free and developed independently of YouTube. For a comparison of the interface approaches taken by MyTube, SmartTube and TizenTube Cobalt, see the [website FAQ](https://llqw0dni.github.io/MyTube/#faq).
 
-MyTube 2.0.20 brings the new name to Android TV. Look for the YouTube logo with a subtle multicolour border on the app shelf. ARM64 is stable and ARMv7 remains beta.
+MyTube 2.0.21 reduces waiting for DeArrow in Search and improves playback quality selection. ARM64 is stable and ARMv7 remains in beta. Look for the YouTube logo with a subtle multicolour border on the app shelf.
 
 ## Download
 
@@ -19,7 +19,7 @@ Standard APKs retain their original filenames for existing download links. All v
 | Build | Use it when Android reports | Downloads |
 | --- | --- | --- |
 | **ARM64 — Stable** | `arm64-v8a` | [APK](https://github.com/llqw0dni/MyTube/releases/latest/download/WeTube-arm64.apk) · [SHA-256](https://github.com/llqw0dni/MyTube/releases/latest/download/SHA256SUMS.txt) |
-| **ARMv7 — Beta 1** | `armeabi-v7a` without `arm64-v8a` | [APK](https://github.com/llqw0dni/MyTube/releases/download/v2.0.20-armv7-beta.1/WeTube-armv7.apk) · [SHA-256](https://github.com/llqw0dni/MyTube/releases/download/v2.0.20-armv7-beta.1/SHA256SUMS.txt) · [Beta notes](https://github.com/llqw0dni/MyTube/releases/tag/v2.0.20-armv7-beta.1) |
+| **ARMv7 — Beta 1** | `armeabi-v7a` without `arm64-v8a` | [APK](https://github.com/llqw0dni/MyTube/releases/download/v2.0.21-armv7-beta.1/WeTube-armv7.apk) · [SHA-256](https://github.com/llqw0dni/MyTube/releases/download/v2.0.21-armv7-beta.1/SHA256SUMS.txt) · [Beta notes](https://github.com/llqw0dni/MyTube/releases/tag/v2.0.21-armv7-beta.1) |
 
 On a computer with authorized ADB access to your TV, run `adb shell getprop ro.product.cpu.abilist` to see the ABIs Android can run. Choose ARM64 Stable if both ARM ABIs are listed. All builds require Android 7.0 (API 24) or later. Initial owner testing confirmed installation and basic operation on the KPN TV+ Box (Sagemcom DIW7022) with 32-bit Android 14. Broader feature testing and other KPN models remain open. ARMv7 has a separate beta update channel for newer base versions. Same-version beta updates require manual installation.
 
@@ -27,9 +27,9 @@ Use your TV’s sideloading flow, or run `adb install -r WeTube-arm64.apk` or `a
 
 ### Family builds
 
-**[Download Family ARMv7 · 32-bit beta](https://github.com/llqw0dni/MyTube/releases/download/v2.0.20-armv7-beta.1/MyTube-family-armv7.apk)** for 32-bit Android TV boxes such as the tested KPN DIW7022. The earlier ARMv7 build installed and ran on that box. Testing this Family release on it is still pending.
+**[Download Family ARMv7 · 32-bit beta](https://github.com/llqw0dni/MyTube/releases/download/v2.0.21-armv7-beta.1/MyTube-family-armv7.apk)** for 32-bit Android TV boxes such as the tested KPN DIW7022. The earlier ARMv7 build installed and ran on that box. Testing this Family release on it is still pending.
 
-[Download Family ARM64 · 64-bit](https://github.com/llqw0dni/MyTube/releases/download/v2.0.20/MyTube-family-arm64.apk) for devices that list `arm64-v8a`. Each architecture’s checksum file above covers both variants.
+[Download Family ARM64 · 64-bit](https://github.com/llqw0dni/MyTube/releases/download/v2.0.21/MyTube-family-arm64.apk) for devices that list `arm64-v8a`. Each architecture’s checksum file above covers both variants.
 
 Family builds keep DeArrow titles and thumbnails on and default SponsorBlock, startup update checks and the welcome message to off. Saved preferences override these defaults. Both variants share one installation and signing identity. Manual update checks can install the standard build. To turn off startup checks in either variant, open **MyTube Settings → MyTube Updater → Check for updates on startup**.
 

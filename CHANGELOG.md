@@ -1,5 +1,19 @@
 # MyTube changelog
 
+## 2.0.21 · 2026-12-28
+
+### Changed
+
+- Search and browse can show results while DeArrow finishes loading titles and thumbnails. MyTube prioritises visible cards and drops queued requests that no screen needs.
+- Shelf updates group layout measurements together. Turning off both DeArrow and original titles stops their card scans.
+- SponsorBlock does less work when positioning its playback markers.
+
+### Fixed
+
+- A slow channel identity check no longer adds a second full wait for DeArrow.
+- Preferred video quality waits briefly for the stream list. If the requested resolution is missing, MyTube chooses the closest lower option, or the lowest available resolution if all options are higher. Auto remains unchanged.
+- Switching off the clock now stops its timer. Repeated toggles no longer leave extra timers running.
+
 ## 2.0.20 · 2026-12-27
 
 ### Changed
