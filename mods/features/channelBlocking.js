@@ -94,7 +94,7 @@ function candidateForLookup(item, names) {
 export async function resolveBlockedChannelCandidates(response, getVideoOwner) {
     const blocked = configRead('blockedChannels') || [];
     const names = new Set(blocked.map(channel => channel.name?.trim().toLowerCase()).filter(Boolean));
-    if (!names.size) return;
+    if (!names.size) return filterBlockedChannels(response);
     const pending = [response.contents, response.continuationContents, response.onResponseReceivedActions,
         response.onResponseReceivedCommands, response.onResponseReceivedEndpoints];
     const matches = new Map();

@@ -8,6 +8,8 @@ const noBranding = Object.freeze({});
 const thumbnails = new WeakMap();
 const requestTimeoutMs = 5000;
 const renderTimeoutMs = 2500;
+// Search and browse can finish branding visible cards after the first paint.
+const shelfWaitMs = 180;
 const maxConcurrentRequests = 12;
 const cacheDurationMs = 15 * 60 * 1000;
 const waiting = [];
@@ -16,6 +18,7 @@ let activeRequests = 0;
 function startQueuedRequests() {
   while (activeRequests < maxConcurrentRequests && waiting.length) {
     const { videoId, entry, resolve } = waiting.shift();
+    delete entry.consumers;
     activeRequests++;
     fetchBranding(videoId).then(data => {
       if (data) entry.expires = Date.now() + cacheDurationMs;
@@ -53,9 +56,22 @@ async function fetchBranding(videoId) {
   }
 }
 
-function getBranding(videoId, visible = false) {
+// Retire queued work only when neither a visible card nor another response needs it.
+function releaseQueuedRequests(consumer) {
+  for (let i = waiting.length - 1; i >= 0; i--) {
+    const { entry, videoId, resolve } = waiting[i];
+    if (!entry.consumers.delete(consumer) || entry.consumers.size) continue;
+    waiting.splice(i, 1);
+    if (branding.get(videoId) === entry) branding.delete(videoId);
+    resolve(null);
+  }
+}
+
+function getBranding(videoId, consumer = null) {
+  const visible = consumer === null;
   const cached = branding.get(videoId);
   if (cached && cached.expires > Date.now()) {
+    cached.consumers?.add(consumer);
     if (visible) {
       const position = waiting.findIndex(request => request.entry === cached);
       if (position > 0) waiting.unshift(waiting.splice(position, 1)[0]);
@@ -69,7 +85,7 @@ function getBranding(videoId, visible = false) {
       break;
     }
   }
-  const entry = { expires: Infinity };
+  const entry = { expires: Infinity, consumers: new Set([consumer]) };
   entry.promise = new Promise(resolve => {
     const request = { videoId, entry, resolve };
     if (visible) waiting.unshift(request);
@@ -130,7 +146,7 @@ function applyTitle(card, title) {
   else card.title[card.titleKey] = title;
 }
 
-export async function brandVideoCards(response, playbackOnly = false) {
+export async function brandVideoCards(response, playbackOnly = false, budget = renderTimeoutMs, shelf = false) {
   if (!configRead('enableDeArrow') && !configRead('disableAutomaticTitleTranslations')) return response;
   const cards = new Map();
   const pending = [response];
@@ -161,16 +177,32 @@ export async function brandVideoCards(response, playbackOnly = false) {
       if (children[i] && typeof children[i] === 'object') pending.push(children[i]);
     }
   }
+  if (!cards.size || budget <= 0) return response;
+  if (shelf) {
+    // Defer offscreen artwork only when the rendered image identifies the video.
+    // Keep response-only cards eligible, including unusual thumbnail formats.
+    let index = 0;
+    for (const [id, occurrences] of cards) {
+      if (index++ < maxConcurrentRequests) continue;
+      if (occurrences.every(card => {
+        const urls = card.image?.[card.imageKey];
+        return Array.isArray(urls) && urls.length && urls.every(source =>
+          typeof source?.url === 'string' && youtubeVideoId('url(' + source.url + ')') === id);
+      })) cards.delete(id);
+    }
+    budget = Math.min(shelfWaitMs, budget);
+  }
+  const consumer = {};
   let canUpdate = true;
   let timer;
   const deadline = new Promise(resolve => {
     timer = setTimeout(() => {
       canUpdate = false;
       resolve();
-    }, renderTimeoutMs);
+    }, budget);
   });
   const replacements = Promise.all(Array.from(cards, async ([id, occurrences]) => {
-    const data = configRead('enableDeArrow') ? await getBranding(id) : undefined;
+    const data = configRead('enableDeArrow') ? await getBranding(id, consumer) : undefined;
     if (!canUpdate) return;
     const dearrowTitle = data && configRead('enableDeArrow') ? replacementTitle(data) : undefined;
     const title = dearrowTitle || originalTitleFor(id) || await loadOriginalTitle(id);
@@ -191,11 +223,12 @@ export async function brandVideoCards(response, playbackOnly = false) {
   } finally {
     canUpdate = false;
     clearTimeout(timer);
+    releaseQueuedRequests(consumer);
   }
   return response;
 }
 
-export function withBrandedResponses(source, playbackOnly = false, lookupOwners) {
+export function withBrandedResponses(source, playbackOnly = false, lookupOwners, shelf = false) {
   return new source.constructor(subscriber => {
     let delivery = Promise.resolve();
     return source.subscribe({
@@ -203,9 +236,14 @@ export function withBrandedResponses(source, playbackOnly = false, lookupOwners)
         delivery = delivery.then(async () => {
           if (subscriber.closed) return;
           try {
+            const started = Date.now();
             if (lookupOwners) await resolveBlockedChannelCandidates(response, lookupOwners);
-            filterBlockedChannels(response);
-            await brandVideoCards(response, playbackOnly);
+            else filterBlockedChannels(response);
+            if (subscriber.closed) return;
+            // Keep the full owner verification window. Never stack a second
+            // long wait behind it. Player metadata has no late card fallback.
+            const remaining = renderTimeoutMs - (Date.now() - started);
+            await brandVideoCards(response, playbackOnly, remaining, shelf);
           } catch (error) {
             console.warn('DeArrow could not process the TV response', error);
           }
@@ -251,7 +289,7 @@ function install(getVideoOwner) {
       return response;
     }
     const playbackOnly = !useOriginalTitles && !/(?:^|\/)search(?:\?|$)/.test(request.path);
-    return withBrandedResponses(response, playbackOnly, lookupOwners);
+    return withBrandedResponses(response, playbackOnly, lookupOwners, isBrowseOrSearch);
   };
 }
 
@@ -279,9 +317,11 @@ function renderedCard(card) {
 }
 
 function youtubeVideoId(background) {
-  const url = background.match(/^url\(["']?(https?:\/\/[^"')]+)/)?.[1];
+  const url = background?.match(/^url\(["']?(https?:\/\/[^"')]+)/)?.[1];
   if (!url) return;
-  const { hostname, pathname } = new URL(url);
+  let parsed;
+  try { parsed = new URL(url); } catch { return; }
+  const { hostname, pathname } = parsed;
   if (hostname === 'i.ytimg.com' || hostname.endsWith('.ytimg.com')) {
     return pathname.match(/^\/(?:vi|vi_webp)\/([\w-]{11})\//)?.[1];
   }
@@ -326,6 +366,10 @@ export function affectsRenderedCard({ type, target, addedNodes, removedNodes }) 
 function watchRenderedCards() {
   const visibleCards = new WeakMap();
   let scheduled = false;
+  let refreshAll = false;
+  let restore = false;
+  const changedCards = new Set();
+  const enabled = () => configRead('enableDeArrow') || configRead('disableAutomaticTitleTranslations');
 
   function updateCard(card) {
     const badge = 'data-wetube-no-dearrow';
@@ -337,7 +381,7 @@ function watchRenderedCards() {
     const { image, title } = parts;
     let state = visibleCards.get(card);
     const background = image.style.backgroundImage;
-    const id = youtubeVideoId(background) || (background === state?.appliedImage ? state.id : undefined);
+    const id = youtubeVideoId(background) || (state && background === state.appliedImage ? state.id : undefined);
     if (!id) {
       card.removeAttribute(badge);
       return;
@@ -358,7 +402,7 @@ function watchRenderedCards() {
         state.originalLookupStarted = true;
         lookup.then(original => {
           state.untranslated = original;
-          schedule();
+          refreshCard(card);
         });
       }
     }
@@ -373,16 +417,16 @@ function watchRenderedCards() {
     }
     if (!state.data && !state.pending && (!state.retryAt || Date.now() >= state.retryAt)) {
       state.pending = true;
-      getBranding(id, true).then(data => {
+      getBranding(id).then(data => {
         state.pending = false;
         if (!data) {
           state.retryAt = Date.now() + 5000;
-          setTimeout(schedule, 5000);
+          setTimeout(() => refreshCard(card), 5000);
           return;
         }
         state.data = data;
         state.dearrowTitle = replacementTitle(data);
-        schedule();
+        refreshCard(card);
       });
     }
     const data = state.data;
@@ -401,7 +445,7 @@ function watchRenderedCards() {
       loadThumbnail(id, state.data)?.then(url => {
         if (url) {
           state.thumbnail = url;
-          schedule();
+          refreshCard(card);
         }
       });
     }
@@ -411,22 +455,46 @@ function watchRenderedCards() {
     }
   }
 
+  function refreshCard(card) {
+    if (!enabled() || card.isConnected === false) return;
+    changedCards.add(card);
+    requestScan();
+  }
+
   function schedule() {
+    if (!enabled() && !restore) return;
+    refreshAll = true;
+    requestScan();
+  }
+
+  function requestScan() {
     if (scheduled) return;
     scheduled = true;
     requestAnimationFrame(() => {
       scheduled = false;
-      for (const card of document.querySelectorAll(cardSelector)) {
+      const cards = refreshAll ? document.querySelectorAll(cardSelector) : changedCards;
+      const visible = [];
+      // Finish geometry reads before changing titles, badges or images.
+      for (const card of cards) {
+        if (card.isConnected === false) continue;
+        if (restore && visibleCards.has(card)) {
+          visible.push(card);
+          continue;
+        }
+        if (!enabled()) continue;
         const { top, right, bottom, left, height } = card.getBoundingClientRect();
         if (height && top < innerHeight + 160 && bottom > -160 && left < innerWidth + 160 && right > -160) {
-          updateCard(card);
+          visible.push(card);
         }
       }
+      changedCards.clear();
+      refreshAll = restore = false;
+      for (const card of visible) updateCard(card);
     });
   }
 
   new MutationObserver(mutations => {
-    if (mutations.some(affectsRenderedCard)) schedule();
+    if (enabled() && mutations.some(affectsRenderedCard)) schedule();
   }).observe(document, {
     childList: true,
     characterData: true,
@@ -438,7 +506,9 @@ function watchRenderedCards() {
   window.addEventListener('resize', schedule);
   window.addEventListener('keydown', schedule);
   configChangeEmitter.addEventListener('configChange', ({ detail: { key } }) => {
-    if (key === 'enableDeArrow' || key === 'enableDeArrowThumbnails' || key === 'showDeArrowUnavailable') {
+    if (key === 'enableDeArrow' || key === 'enableDeArrowThumbnails' || key === 'showDeArrowUnavailable' ||
+        key === 'disableAutomaticTitleTranslations') {
+      restore = !enabled();
       schedule();
     }
   });

@@ -1,71 +1,55 @@
 import { configChangeEmitter, configRead } from '../config.js';
 
-configChangeEmitter.addEventListener('configChange', (e) => {
-    if (e.detail.key === 'enableClock') {
-        toggleClock(e.detail.value);
-    }
-});
+let timer;
+let label;
 
-let actualClock;
-
-function toggleClock(value) {
-    const existingClock = document.getElementById('wetube-clock');
-    if (value && existingClock) return;
-    if (!value && existingClock) {
-        existingClock.remove();
+function refreshClock() {
+    clearTimeout(timer);
+    if (!configRead('enableClock')) {
+        document.getElementById('wetube-clock')?.remove();
+        label = null;
         return;
     }
-    if (!value && !existingClock) {
-        return;
-    } else {
+
+    if (!label || !document.getElementById('wetube-clock')) {
         const clock = document.createElement('div');
- 
         clock.id = 'wetube-clock';
-        clock.style.height = '45rem';
-        clock.style.width = '80rem';
-        clock.style.position = 'absolute';
-        clock.style.top = '50%';
-        clock.style.left = '50%';
-        clock.style.marginTop = '-22.5rem';
-        clock.style.marginLeft = '-40rem';
-
-        actualClock = document.createElement('div');
-
-        actualClock.style.position = 'absolute';
-        actualClock.style.zIndex = '9999';
-        actualClock.style.right = '5%';
-        actualClock.style.top = '2%';
-        actualClock.style.fontSize = '1.5em';
-        clock.appendChild(actualClock);
+        Object.assign(clock.style, {
+            height: '45rem', width: '80rem', position: 'absolute',
+            top: '50%', left: '50%', marginTop: '-22.5rem', marginLeft: '-40rem'
+        });
+        label = document.createElement('div');
+        Object.assign(label.style, {
+            position: 'absolute', zIndex: '9999', right: '5%', top: '2%', fontSize: '1.5em'
+        });
+        clock.appendChild(label);
         document.body.appendChild(clock);
-
-        function updateClock() {
-            const now = new Date();
-            const is12HourFormat = configRead('isClock12HourFormat');
-            const secondsEnabled = configRead('clockShowSeconds');
-            const shouldHideWhenVideoPlaying = configRead('clockHideWhenVideoPlaying');
-            const ytlrWatchDefault = document.querySelector('ytlr-watch-default');
-            
-            if (shouldHideWhenVideoPlaying) {
-                if (ytlrWatchDefault && ytlrWatchDefault.getAttribute('hybridnavfocusable') === 'true')
-                    actualClock.style.display = 'none';
-                else actualClock.style.display = 'block';
-            }
-
-            let hours = now.getHours();
-            if (is12HourFormat) {
-                hours = hours % 12 || 12;
-            }
-
-            hours = hours.toString().padStart(2, '0');
-            const minutes = now.getMinutes().toString().padStart(2, '0');
-            const seconds = now.getSeconds().toString().padStart(2, '0');
-            actualClock.textContent = `${hours}:${minutes}${secondsEnabled ? `:${seconds}` : ''}${is12HourFormat ? (now.getHours() >= 12 ? ' PM' : ' AM') : ''}`;
-        }
-
-        updateClock();
-        setInterval(updateClock, 1000);
     }
+
+    const now = new Date();
+    const twelve = configRead('isClock12HourFormat');
+    const seconds = configRead('clockShowSeconds');
+    const hideDuringPlayback = configRead('clockHideWhenVideoPlaying');
+    const hidden = hideDuringPlayback &&
+        document.querySelector('ytlr-watch-default')?.getAttribute('hybridnavfocusable') === 'true';
+    const display = hidden ? 'none' : 'block';
+    if (label.style.display !== display) label.style.display = display;
+
+    const pad = number => String(number).padStart(2, '0');
+    const hour = now.getHours();
+    const suffix = twelve ? (hour >= 12 ? ' PM' : ' AM') : '';
+    const time = pad(twelve ? hour % 12 || 12 : hour) + ':' + pad(now.getMinutes()) +
+        (seconds ? ':' + pad(now.getSeconds()) : '') + suffix;
+    if (label.textContent !== time) label.textContent = time;
+
+    // Keep playback visibility responsive, otherwise wake only when the text changes.
+    const interval = seconds || hideDuringPlayback ? 1000 : 60000;
+    timer = setTimeout(refreshClock, interval - now.getTime() % interval);
 }
 
-toggleClock(configRead('enableClock'));
+configChangeEmitter.addEventListener('configChange', ({ detail: { key } }) => {
+    if (['enableClock', 'clockShowSeconds', 'isClock12HourFormat', 'clockHideWhenVideoPlaying'].includes(key)) {
+        refreshClock();
+    }
+});
+refreshClock();

@@ -123,11 +123,12 @@ class SponsorBlockHandler {
     this.skippableCategories = this.getSkippableCategories();
 
     this.scheduleSkipHandler = () => {
-      const slider = document.querySelector('div[idomkey="slider"]');
-      const sliderRect = slider?.getBoundingClientRect();
-      const isOldUI = !document.querySelector('div[idomkey="Metadata-Section"]');
-      if (this.segmentsoverlay && isOldUI && sliderRect) {
-        this.segmentsoverlay.style.setProperty('top', `${sliderRect.top}px`, 'important');
+      if (this.segmentsoverlay && !document.querySelector('div[idomkey="Metadata-Section"]')) {
+        const slider = document.querySelector('div[idomkey="slider"]');
+        if (slider) {
+          const top = `${slider.getBoundingClientRect().top}px`;
+          if (this.segmentsoverlay.style.top !== top) this.segmentsoverlay.style.setProperty('top', top, 'important');
+        }
       }
       this.scheduleSkip();
     }

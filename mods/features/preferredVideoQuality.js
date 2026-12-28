@@ -18,6 +18,8 @@ class PreferredQualityHandler {
     #attachTimeout = null;
     #lastVideoId = null;
     #hasAppliedQuality = false;
+    #retryTimer = null;
+    #attempts = 0;
 
     constructor() {
         this.init();
@@ -48,54 +50,68 @@ class PreferredQualityHandler {
     #setupConfigListener() {
         configChangeEmitter.addEventListener(EVENTS.CONFIG_CHANGE, (ev) => {
             if (ev.detail?.key === CONFIG_KEYS.QUALITY) {
-                this.#applyQuality();
+                this.#reset();
+                this.#handleStateChange();
             }
         });
     }
 
-    #handleStateChange = () => {
-        const state = this.#player?.getPlayerStateObject?.();
-        const videoData = this.#player?.getVideoData?.();
-        const videoId = videoData?.video_id;
+    #reset() {
+        clearTimeout(this.#retryTimer);
+        this.#attempts = 0;
+        this.#hasAppliedQuality = false;
+    }
 
+    #handleStateChange = () => {
+        if (!this.#player) return;
+        const videoId = this.#player.getVideoData?.()?.video_id;
         if (videoId !== this.#lastVideoId) {
             this.#lastVideoId = videoId;
-            this.#hasAppliedQuality = false;
+            this.#reset();
         }
 
-        const isShorts = Object.values(this.#player.getVideoStats()).find(a => a && a === 'shortspage');
-        if (state?.isPlaying && !this.#hasAppliedQuality && !isShorts) {
-            this.#applyQuality();
-            this.#hasAppliedQuality = true;
-        }
-    };
-
-    #applyQuality() {
-        const preferredQuality = configRead(CONFIG_KEYS.QUALITY);
-        if (!preferredQuality || preferredQuality === 'auto' || !this.#player) return;
+        const preference = configRead(CONFIG_KEYS.QUALITY);
+        if (!videoId || this.#hasAppliedQuality || !preference || preference === 'auto' ||
+            !this.#player.getPlayerStateObject?.()?.isPlaying) return;
 
         try {
-            const quality = this.#determineQuality(preferredQuality);
-
-            if (quality) {
-              this.#player.setPlaybackQualityRange(quality, quality)
+            if (Object.values(this.#player.getVideoStats?.() || {}).includes('shortspage')) return;
+            const quality = chooseQuality(this.#player.getAvailableQualityData?.(), preference);
+            clearTimeout(this.#retryTimer);
+            if (!quality) {
+                if (++this.#attempts < 6) {
+                    this.#retryTimer = setTimeout(this.#handleStateChange, 250);
+                } else {
+                    this.#hasAppliedQuality = true; // Leave adaptive playback in control.
+                }
+                return;
             }
+
+            // Mark before calling the player. It can synchronously emit state changes.
+            this.#hasAppliedQuality = true;
+            this.#player.setPlaybackQualityRange(quality, quality);
         } catch (e) {
             console.warn('[PreferredQuality] Failed to apply quality:', e);
         }
+    };
+}
+
+export function chooseQuality(qualities, preference) {
+    const target = parseInt(preference, 10);
+    if (!target || !Array.isArray(qualities)) return;
+    let best;
+    let height = 0;
+    for (const option of qualities) {
+        const value = parseInt(option?.qualityLabel, 10);
+        if (!option?.quality || !(value > 0)) continue;
+        if (value === target) return option.quality;
+        // Prefer a lower stream. Use the smallest higher one only if all exceed the target.
+        if (!best || (height > target ? value < height : value < target && value > height)) {
+            best = option.quality;
+            height = value;
+        }
     }
-
-    #determineQuality(preference) {
-        const availableQualities = this.#player.getAvailableQualityData();
-        if (!availableQualities?.length) return 'highres';
-
-        const getQualityValue = (label) => parseInt(label, 10) || 0;
-        const targetValue = getQualityValue(preference);
-
-        const match = availableQualities.find(q => getQualityValue(q.qualityLabel) === targetValue);
-
-        return match ? match.quality : 'highres';
-    }
+    return best;
 }
 
 window.preferredVideoQualityHandler = new PreferredQualityHandler();
